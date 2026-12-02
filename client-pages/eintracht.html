@@ -517,7 +517,7 @@ table.cmp{border-collapse:collapse; width:100%; min-width:30rem; font-size:var(-
         links.forEach(function(a){
           var on = a.getAttribute('href') === '#' + e.target.id;
           a.classList.toggle('on', on);
-          if (on && bar) bar.scrollTo({left:a.offsetLeft - 16, behavior:'smooth'});
+          if (on && bar) bar.scrollTo({left:bar.scrollLeft + a.getBoundingClientRect().left - bar.getBoundingClientRect().left - 4, behavior:'smooth'});   // keep the whole pill in view, rounded edge included
         });
       });
     }, {rootMargin:'-45% 0px -50% 0px'});
