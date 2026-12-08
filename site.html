@@ -2655,6 +2655,811 @@ span.club{cursor:default}
   .job{grid-template-columns:1fr; gap:.3rem}
   .cs-figs{grid-template-columns:1fr 1fr 1fr; gap:var(--sp-sm)}
 }
+/* Athlete Solution (/athletes): mobile first. The phones are drawn in CSS from
+   the Biolyz Athlete App views, so they stay sharp and editable. */
+.at-hero{background:var(--c-white); color:var(--c-off-black); padding:calc(var(--sp-4xl) + 3rem) 0 0; overflow:hidden; border-bottom:var(--stroke) solid var(--c-grey-200)}
+.at-hero .wrap{display:grid; gap:var(--sp-xl)}
+.at-hero .wrap > div:first-child{display:flex; flex-direction:column; align-items:flex-start}
+.at-hero h1{font-size:clamp(2.2rem,7vw,4.5rem); line-height:1.02; letter-spacing:-.035em; margin:var(--sp-md) 0; max-width:14ch}
+.at-hero .lead{color:var(--text-2)}
+.at-hero .eyebrow{color:var(--c-blue)}
+.at-hero .btn-row{margin-top:var(--sp-xl)}
+.at-cities{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:var(--sp-lg)}
+.at-cities span{font-size:var(--t-tiny); padding:.35rem .7rem; border-radius:var(--r-round); background:var(--c-grey-100); color:var(--text-2)}
+/* three phones, fanned like a hand of cards; the outer two peek on a phone */
+.at-trio{position:relative; display:flex; justify-content:center; margin-top:var(--sp-2xl); margin-bottom:-7rem}
+.at-trio-c{position:relative; z-index:2}
+.at-trio-l, .at-trio-r{position:absolute; bottom:0; left:50%; z-index:1}
+.at-trio-l{transform:translateX(-118%) rotate(-7deg) scale(.88); transform-origin:bottom right}
+.at-trio-r{transform:translateX(18%) rotate(7deg) scale(.88); transform-origin:bottom left}
+.at-trio .iph{box-shadow:0 0 0 1.5px #2a2a2e, 0 40px 80px -24px rgba(0,19,233,.35)}
+@media (min-width:900px){
+  .at-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center}
+  .at-hero .wrap > div:first-child{padding-bottom:var(--sp-3xl)}
+  .at-trio{margin-top:0; align-self:end}
+  .at-trio .iph{width:16rem}
+  .at-trio-l{transform:translateX(-96%) rotate(-6deg) scale(.85)}
+  .at-trio-r{transform:translateX(-4%) rotate(6deg) scale(.85)}
+}
+/* the phone */
+.iph{flex:none; width:15.5rem; aspect-ratio:9/19.5; border-radius:2.7rem; background:#0d0d0f; padding:.5rem;
+  box-shadow:0 0 0 1.5px #2a2a2e, 0 30px 60px -20px rgba(3,7,18,.45)}
+.iph-s{position:relative; height:100%; border-radius:2.25rem; overflow:hidden; display:flex; flex-direction:column;
+  background:linear-gradient(180deg,#e8eaff 0,#f5f6ff 34%,#f7f7f9 100%); color:var(--c-off-black); font-size:.62rem; line-height:1.35; text-align:left}
+.iph-s::before{content:""; position:absolute; top:.5rem; left:50%; transform:translateX(-50%); width:4.4rem; height:1.25rem; border-radius:1rem; background:#0d0d0f; z-index:3}
+.iph-sb{display:flex; justify-content:space-between; padding:.7rem 1.3rem .2rem; font-weight:600; font-size:.6rem; position:relative; z-index:2}
+.iph-sb i{font-style:normal; letter-spacing:.1em}
+.iph--dark .iph-s{background:var(--c-blue); color:#fff}
+.zp{flex:1; display:flex; flex-direction:column; gap:.5rem; padding:.55rem .8rem .8rem; min-height:0}
+.zp-logo{height:.8rem; width:auto; color:var(--c-blue); display:block}
+.zp-logo svg{height:100%; width:auto; display:block}
+.iph--dark .zp-logo{color:#fff}
+.zp-t{font-size:1.05rem; letter-spacing:-.02em; line-height:1.1}
+.zp-t small{display:block; font-size:.6rem; color:var(--text-2); letter-spacing:0; margin-top:.2rem}
+.zp-back{font-size:.95rem; letter-spacing:-.02em; display:flex; align-items:center; gap:.3rem}
+.zp-back::before{content:"\2039"; font-size:1.2rem; line-height:1}
+.zp-c{background:#fff; border-radius:.8rem; padding:.6rem .65rem; box-shadow:0 1px 2px rgba(24,24,24,.04)}
+.zp-k{font-size:.52rem; color:var(--text-3); text-transform:none}
+.zp-fig{display:flex; gap:1rem; align-items:flex-end}
+.zp-fig b{font-size:1.25rem; font-weight:400; letter-spacing:-.02em; display:block; line-height:1.1}
+.zp-fig span{display:block}
+.zp-fig .zp-prev b{font-size:.8rem; color:var(--text-2)}
+.zp-btn{display:block; text-align:center; background:var(--c-blue); color:#fff; border-radius:var(--r-round); padding:.55rem; font-size:.62rem}
+.zp-btn--ghost{background:#eceef3; color:var(--c-off-black)}
+.zp-btn--off{background:#c9cdf7}
+.zp-in{background:#fff; border-radius:.55rem; padding:.5rem .6rem; color:var(--text-3); border:1px solid #e6e7ee}
+.iph--dark .zp-in{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.12); color:rgba(255,255,255,.55)}
+.zp-sp{flex:1}
+.zp-li{display:flex; justify-content:space-between; align-items:center; padding:.42rem 0; border-bottom:1px solid #eef0f4}
+.zp-li:last-child{border-bottom:0}
+.zp-li b{font-weight:600}
+.zp-dot{display:inline-block; width:.45rem; height:.45rem; border-radius:50%; background:var(--c-success); margin-right:.35rem}
+.zp-dot.r{background:#d92d20} .zp-dot.a{background:#f79009}
+.zp-tog{width:1.3rem; height:.75rem; border-radius:1rem; background:#d5d7e0; position:relative}
+.zp-tog::after{content:""; position:absolute; top:.1rem; left:.1rem; width:.55rem; height:.55rem; border-radius:50%; background:#fff}
+.zp-tog.on{background:var(--c-blue)} .zp-tog.on::after{left:.65rem}
+.zp-bar{display:flex; justify-content:space-around; align-items:center; padding:.45rem .6rem .75rem; background:#fff; border-top:1px solid #eef0f4}
+.zp-bar i{width:.9rem; height:.9rem; border-radius:.25rem; background:#d9dbe4}
+.zp-bar i.on{background:var(--c-blue); width:1.8rem; height:1.8rem; border-radius:50%}
+.zp-ring{width:3.2rem; height:3.2rem; border-radius:50%; border:.2rem solid var(--c-blue); display:grid; place-items:center; font-size:.85rem; color:var(--c-blue); flex:none}
+.zp-scale{display:grid; grid-template-columns:repeat(7,1fr); gap:.15rem; margin-top:.2rem}
+.zp-scale i{font-style:normal; text-align:center; border:1px solid #e2e4ea; border-radius:.25rem; padding:.12rem 0; font-size:.5rem; background:#fff}
+.zp-scale i.on{background:var(--c-blue); color:#fff; border-color:var(--c-blue)}
+.zp-chart{display:block; width:100%; height:auto}
+.zp-cam{flex:1; border-radius:.8rem; background:var(--c-dark-blue); display:grid; place-items:center; position:relative}
+.zp-cam .tube{width:62%; padding:.6rem; background:#fff; border-radius:.4rem; text-align:center; color:var(--c-off-black)}
+.zp-cam .tube svg{width:100%; height:1.6rem; display:block}
+.zp-cam::after{content:""; position:absolute; inset:22% 12%; border:2px solid #fff; border-radius:.6rem}
+.zp-ok{display:flex; gap:.5rem; align-items:center}
+.zp-ok b{width:1.3rem; height:1.3rem; border-radius:50%; background:var(--c-success); color:#fff; display:grid; place-items:center; font-size:.7rem; flex:none}
+.zp-rec{background:var(--c-blue); color:#fff; border-radius:.8rem; padding:.6rem .65rem}
+.zp-rec .zp-k{color:rgba(255,255,255,.7)}
+.zp-hero{position:absolute; inset:0; background:center/cover no-repeat; opacity:.55}
+.iph--dark .zp{position:relative; z-index:1}
+.zp-big{font-size:1.7rem; line-height:.98; letter-spacing:-.04em; margin-top:auto}
+
+/* steps: text and phone side by side, stacked on a phone */
+.at-steps{display:flex; flex-direction:column; gap:var(--sp-3xl)}
+.at-step{display:grid; gap:var(--sp-xl); align-items:center}
+.at-step .n{font-family:var(--mono); color:var(--c-blue); font-size:var(--t-small)}
+.at-step h3{font-size:clamp(1.5rem,4vw,2.1rem); letter-spacing:-.03em; line-height:1.08; margin:.4rem 0 .8rem}
+.at-step p{color:var(--text-2); max-width:44ch}
+.at-step{grid-template-columns:minmax(0,1fr)}
+.at-step .at-ph{display:flex; justify-content:safe center; gap:var(--sp-md); position:relative; overflow-x:auto; padding:.5rem 0 1rem}
+.at-sub{display:grid; gap:.6rem; margin-top:var(--sp-lg); padding:0; list-style:none}
+.at-sub li{display:grid; grid-template-columns:2rem 1fr; gap:.2rem .75rem; padding:.8rem .9rem; border-radius:var(--r-md); background:var(--c-grey-100)}
+.at-sub li span{grid-row:span 2; font-family:var(--mono); color:var(--c-blue); font-size:var(--t-small)}
+.at-sub li b{font-weight:500}
+.at-sub li em{font-style:normal; color:var(--text-2); font-size:var(--t-small)}
+.at-float{position:absolute; right:0; bottom:12%; background:#fff; border-radius:var(--r-md); padding:.7rem .9rem; box-shadow:0 12px 30px -10px rgba(3,7,18,.3); font-size:var(--t-small); display:grid; gap:.15rem}
+.at-float small{color:var(--text-3); font-size:var(--t-tiny)}
+@media (min-width:900px){
+  .at-step{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-3xl)}
+  .at-step:nth-child(even) .at-ph{order:-1}
+}
+
+/* app views */
+.at-views{display:flex; justify-content:safe center; gap:var(--sp-xl); overflow-x:auto; scroll-snap-type:x mandatory; padding:.5rem 1rem 1.5rem; margin:0 -1rem}
+.at-view{scroll-snap-align:center; display:flex; flex-direction:column; align-items:center; gap:var(--sp-md); flex:none}
+.at-view figcaption{text-align:center; max-width:15.5rem}
+.at-view figcaption b{display:block; font-weight:500}
+.at-view figcaption span{color:var(--text-2); font-size:var(--t-small)}
+@media (min-width:900px){ .at-views{justify-content:center; overflow:visible} }
+
+/* indicators */
+.at-ix{display:grid; gap:var(--sp-xl); align-items:start}
+.at-ix-list{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.3rem}
+.at-ix-list button{flex:none; display:flex; justify-content:space-between; gap:1rem; align-items:center; text-align:left; border:0; cursor:pointer;
+  background:var(--c-grey-100); padding:.7rem .9rem; border-radius:var(--r-md); font:inherit; font-size:var(--t-small); color:var(--text)}
+.at-ix-list button small{color:var(--text-3); font-size:var(--t-tiny)}
+.at-ix-list button[aria-selected="true"]{background:var(--c-blue); color:#fff}
+.at-ix-list button[aria-selected="true"] small{color:var(--o-white-80)}
+.at-ix .at-ph{display:flex; justify-content:center}
+.zp-vx{display:flex; justify-content:space-between; padding:.35rem 0; border-bottom:1px solid #eef0f4}
+.zp-vx:last-child{border-bottom:0}
+.zp-vx.bad b{color:#d92d20}
+@media (min-width:900px){
+  .at-ix{grid-template-columns:minmax(0,1fr) auto; gap:var(--sp-3xl)}
+  .at-ix-list{flex-direction:column; overflow:visible}
+}
+
+/* sampling points */
+.at-find{display:grid; gap:var(--sp-xl)}
+#p-athletes .at-pc{display:flex; flex-direction:row; gap:.4rem; max-width:26rem}
+#p-athletes .at-pc .btn{width:auto; flex:none}
+#p-athletes .at-pc input{flex:1; min-width:0; font:inherit; font-size:var(--t-regular); padding:.8rem 1rem; border-radius:var(--r-md); border:1px solid var(--c-grey-200); background:#fff}
+.at-pc-out{margin-top:var(--sp-md); min-height:3rem; font-size:var(--t-small); color:var(--text-2); max-width:44ch}
+.at-pc-out b{color:var(--c-off-black); font-weight:500}
+.at-map{min-width:0}
+.at-cityt{display:flex; gap:.3rem; overflow-x:auto; padding-bottom:.5rem}
+#p-athletes .at-cityt button{flex:none; border:0; font:inherit; font-size:var(--t-small); padding:.45rem .85rem; border-radius:var(--r-round); background:var(--c-white); color:var(--text-2); cursor:pointer}
+#p-athletes .at-cityt button.on{background:var(--c-blue); color:#fff}
+.at-mapbox{position:relative; height:22rem; border-radius:var(--r-md); overflow:hidden; background:#e8eaf3; z-index:0}
+.at-map-off{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-md); text-align:center; padding:var(--sp-lg); font-size:var(--t-small); color:var(--text-2);
+  background:radial-gradient(circle at 1px 1px,#c9cde3 1.3px,transparent 0) 0 0/14px 14px}
+.at-map-off p{max-width:30ch}
+.at-pc-note{font-size:var(--t-tiny); color:var(--text-3); margin-top:.4rem}
+.at-near{list-style:none; padding:0; margin:.75rem 0 0; display:grid; gap:.4rem}
+.at-near li{display:grid; grid-template-columns:1.6rem 1fr auto; gap:.1rem .7rem; align-items:center; padding:.7rem .9rem; border-radius:var(--r-md); background:#fff; font-size:var(--t-small); cursor:pointer}
+.at-near li > span{grid-row:span 2; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--c-blue); color:#fff; display:grid; place-items:center; font-size:var(--t-tiny)}
+.at-near li b{font-weight:500}
+.at-near li small{grid-column:2; color:var(--text-2)}
+.at-near li em{grid-row:1 / span 2; grid-column:3; font-style:normal; color:var(--c-blue); white-space:nowrap}
+.at-pin{width:14px; height:14px; border-radius:50%; background:var(--c-blue); border:2px solid #fff; box-shadow:0 1px 4px rgba(3,7,18,.35)}
+.at-pin.me{background:#fff; border-color:var(--c-blue); border-width:4px}
+.at-pin.hi{transform:scale(1.4)}
+.at-partners{margin-top:var(--sp-lg); font-size:var(--t-small); color:var(--text-2)}
+.at-brands{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.6rem}
+.at-brands span{padding:.35rem .7rem; border-radius:var(--r-round); background:var(--c-white); color:var(--c-off-black); font-size:var(--t-tiny)}
+@media (min-width:900px){ .at-find{grid-template-columns:1fr 1.2fr; align-items:center} }
+
+/* baselining */
+.at-base{display:grid; gap:var(--sp-xl); align-items:center}
+.at-base-pts{display:grid; gap:.6rem; margin-top:var(--sp-lg)}
+.at-base-pts div{padding:.9rem 1rem; border-radius:var(--r-md); background:var(--c-grey-100)}
+.at-base-pts b{display:block; font-weight:500}
+.at-base-pts span{color:var(--text-2); font-size:var(--t-small)}
+.at-base-ch{background:#fff; border:var(--stroke) solid var(--c-grey-200); border-radius:var(--r-md); padding:var(--sp-md); display:grid; gap:.75rem}
+.at-base-ch svg{display:block; width:100%; height:auto}
+.at-base-ch text{font-family:inherit; font-size:8px; fill:var(--text-3)}
+@media (min-width:900px){ .at-base{grid-template-columns:1fr 1.2fr} }
+
+/* pricing */
+.at-pk{display:inline-flex; gap:.25rem; padding:.25rem; border-radius:var(--r-round); background:var(--c-grey-100); margin-bottom:var(--sp-lg)}
+.at-pk button{border:0; font:inherit; font-size:var(--t-small); padding:.55rem 1rem; border-radius:var(--r-round); background:none; cursor:pointer; color:var(--text-2)}
+.at-pk button.on{background:#fff; color:var(--c-off-black); box-shadow:0 1px 3px rgba(24,24,24,.1)}
+.at-pk button small{color:var(--text-3); font-size:var(--t-tiny); margin-left:.3rem}
+.at-pk-note{font-size:var(--t-small); color:var(--text-2); margin:-.5rem 0 var(--sp-lg)}
+.at-offer{display:flex; gap:.75rem; align-items:center; padding:.9rem 1rem; border-radius:var(--r-md); background:var(--c-blue); color:#fff; font-size:var(--t-small); margin-bottom:var(--sp-lg)}
+.at-offer b{font-weight:600}
+.at-plans{display:grid; gap:var(--sp-md); grid-template-columns:1fr}
+.at-plan{display:flex; flex-direction:column; gap:.3rem; padding:var(--sp-lg); border-radius:var(--r-md); background:#fff; border:1px solid var(--c-grey-200)}
+.at-plan .k{font-size:var(--t-tiny); color:var(--text-3); text-transform:uppercase; letter-spacing:.08em}
+.at-plan h3{font-size:1.4rem; letter-spacing:-.02em}
+.at-plan .pr{font-size:2.2rem; letter-spacing:-.04em; line-height:1; margin-top:.6rem}
+.at-plan .pr small{font-size:var(--t-small); color:var(--text-2); letter-spacing:0; margin-left:.25rem}
+.at-plan .sub{font-size:var(--t-small); color:var(--text-2)}
+.at-plan ul{list-style:none; padding:0; margin:.8rem 0 1rem; display:grid; gap:.35rem; font-size:var(--t-small)}
+.at-plan ul li::before{content:"\2713"; color:var(--c-blue); margin-right:.5rem}
+.at-plan .btn{margin-top:auto; width:100%}
+.at-plan--alt{background:var(--c-blue); color:#fff; border-color:var(--c-blue)}
+.at-plan--alt .k, .at-plan--alt .sub, .at-plan--alt .pr small{color:var(--o-white-80)}
+.at-plan--alt ul li::before{color:#fff}
+.at-fine{margin-top:var(--sp-lg); font-size:var(--t-tiny); color:var(--text-3)}
+@media (min-width:900px){ .at-plans{grid-template-columns:1fr 1fr} }
+@media (min-width:1100px){ .at-plans{grid-template-columns:repeat(4,1fr)} }
+
+/* checkout: a bottom sheet on a phone, a dialog on a desktop */
+.at-co{position:fixed; inset:0; z-index:200; display:flex; align-items:flex-end; justify-content:center; background:rgba(3,7,18,.5)}
+.at-co[hidden]{display:none}
+.at-co-box{width:100%; max-width:30rem; max-height:92vh; overflow:auto; background:#fff; border-radius:1.25rem 1.25rem 0 0; padding:1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom))}
+.at-co-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem}
+.at-co-top button{border:0; background:var(--c-grey-100); width:2rem; height:2rem; border-radius:50%; cursor:pointer; font-size:1rem}
+.at-co-dots{display:flex; gap:.3rem}
+.at-co-dots i{width:1.6rem; height:.25rem; border-radius:1rem; background:var(--c-grey-200)}
+.at-co-dots i.on{background:var(--c-blue)}
+.at-co h3{font-size:1.35rem; letter-spacing:-.02em; margin-bottom:.9rem}
+.at-opt{display:flex; justify-content:space-between; align-items:center; gap:1rem; width:100%; text-align:left; font:inherit; font-size:var(--t-small);
+  padding:.85rem 1rem; border-radius:var(--r-md); border:1.5px solid var(--c-grey-200); background:#fff; cursor:pointer; margin-bottom:.45rem}
+.at-opt.on{border-color:var(--c-blue); background:rgba(0,19,233,.04)}
+.at-opt b{font-weight:500; display:block}
+.at-opt small{color:var(--text-2)}
+.at-opt .tag{font-size:var(--t-tiny); padding:.2rem .5rem; border-radius:var(--r-round); background:var(--c-blue); color:#fff; white-space:nowrap}
+.at-co-sum{display:grid; gap:.4rem; padding:1rem; border-radius:var(--r-md); background:var(--c-grey-100); font-size:var(--t-small); margin-bottom:1rem}
+.at-co-sum div{display:flex; justify-content:space-between; gap:1rem}
+.at-co-sum .tot{border-top:1px solid var(--c-grey-200); padding-top:.5rem; font-weight:500}
+.at-co-nav{display:flex; gap:.5rem; margin-top:1rem}
+.at-co-nav .btn{flex:1}
+.at-co-pay{display:flex; align-items:center; justify-content:center; gap:.5rem}
+.at-co-note{font-size:var(--t-tiny); color:var(--text-3); margin-top:.75rem; text-align:center}
+.at-co-msg{font-size:var(--t-small); color:var(--text-2); margin-top:.75rem; padding:.8rem 1rem; border-radius:var(--r-md); background:var(--c-grey-100)}
+@media (min-width:640px){ .at-co{align-items:center} .at-co-box{border-radius:1.25rem} }
+
+
+#p-athletes .sol-map .hd{padding-inline:var(--gutter)}
+@media (min-width:1101px){ #p-athletes .sol-map .hd{padding-inline:0} }
+/* clickable onboarding: screens side by side, the strip slides */
+.zp-flow{position:absolute; inset:0; display:flex; transition:transform .45s var(--ease)}
+.zp-scr{position:relative; flex:none; width:100%; height:100%; display:flex; flex-direction:column; background:linear-gradient(180deg,#e8eaff 0,#f5f6ff 34%,#f7f7f9 100%)}
+.zp-scr.dk{background:var(--c-blue); color:#fff}
+.zp-scr.dk .zp{position:relative; z-index:1}
+.zp-scr.dk .zp-logo{color:#fff}
+.zp-hero{position:absolute; inset:0; background:radial-gradient(120% 70% at 70% 0,#3a4bff 0,var(--c-blue) 50%,var(--c-dark-blue) 100%)}
+.zp-scr button{font:inherit; color:inherit; border:0; cursor:pointer}
+.zp-scr button.zp-btn{width:100%; color:#fff}
+.zp-btn--glass{background:rgba(255,255,255,.12)}
+.zp-scr button.zp-btn--ghost{color:var(--c-off-black)}
+.zp-x{background:none; padding:0; align-self:flex-start; font-size:.8rem}
+.zp-scr.dk .zp-in{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.14); color:rgba(255,255,255,.55)}
+.zp-in.typed{color:#fff}
+.zp-in.typing{border-color:#fff}
+.zp-chk{display:flex; gap:.4rem; align-items:center; color:rgba(255,255,255,.7); font-size:.55rem}
+.zp-box{width:.75rem; height:.75rem; border-radius:.2rem; border:1.5px solid currentColor; flex:none; display:grid; place-items:center; font-size:.5rem}
+.zp-box.on{background:var(--c-blue); border-color:var(--c-blue); color:#fff}
+.zp-box.on::after{content:"\2713"}
+.zp-prog{display:flex; gap:.25rem}
+.zp-prog i{flex:1; height:.2rem; border-radius:1rem; background:#d5d7e0}
+.zp-prog i.on{background:var(--c-blue)}
+.zp-pills{display:flex; flex-wrap:wrap; gap:.25rem}
+.zp-scr .zp-pills button{background:#fff; border:1px solid #e2e4ea; border-radius:1rem; padding:.3rem .6rem; font-size:.58rem}
+.zp-scr .zp-pills button.on{background:var(--c-blue); border-color:var(--c-blue); color:#fff}
+.zp-scr button.zp-li{width:100%; background:none; text-align:left; padding:.5rem 0}
+.zp-pick .zp-box{color:#c4c7d4}
+.zp-done{width:3rem; height:3rem; border-radius:50%; background:var(--c-blue); color:#fff; display:grid; place-items:center; font-size:1.3rem; margin-bottom:.4rem}
+.at-ph--flow{flex-direction:column; align-items:center}
+.at-flow-dots{display:flex; gap:.35rem; justify-content:center}
+.at-flow-dots i{width:.4rem; height:.4rem; border-radius:50%; background:var(--c-grey-200); transition:all .3s var(--ease)}
+.at-flow-dots i.on{width:1.2rem; border-radius:1rem; background:var(--c-blue)}
+.at-try{margin-top:var(--sp-md); color:var(--c-blue) !important; font-size:var(--t-small)}
+.zp-li b{font-weight:600}
+
+/* round 2 (Nadine, 8 Dec): tighter spacing, pop-ups, floating logos */
+#p-athletes .sec{padding-block:var(--sp-2xl)}
+#p-athletes .hd{margin-bottom:var(--sp-xl)}
+#p-athletes .at-steps{gap:var(--sp-2xl)}
+#at-points{padding-top:var(--sp-xl) !important}
+.at-h{font-size:clamp(1.5rem,4vw,2.1rem); letter-spacing:-.03em; line-height:1.08; margin:0 0 .8rem}
+.at-step h3.at-h--sm{font:inherit; letter-spacing:normal; color:var(--text-2); margin:var(--sp-md) 0 0}
+.at-step--top{display:grid; gap:var(--sp-xl); align-items:center}
+.at-step--top .h2{margin-bottom:var(--sp-md)}
+@media (min-width:900px){ .at-step--top{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-3xl)} }
+/* floating app logos around the onboarding phone, on the connect screen */
+.at-ph--flow{position:relative}
+.at-floats{position:absolute; left:50%; top:0; width:0; height:100%; pointer-events:none; z-index:3}
+.at-fl{position:absolute; left:var(--x); top:var(--y); display:inline-flex; align-items:center; justify-content:center; height:2.6rem; min-width:6.5rem; padding:0 1rem;
+  background:#fff; border-radius:var(--r-round); box-shadow:0 10px 30px -10px rgba(0,19,233,.35), 0 0 0 1px var(--c-grey-200);
+  opacity:0; transform:scale(.6); transition:opacity .4s var(--ease), transform .4s var(--ease), box-shadow .3s var(--ease)}
+.at-floats.on .at-fl{opacity:1; transform:none; animation:atfloat 4s ease-in-out var(--d) infinite}
+.at-fl.hit{box-shadow:0 0 0 2px var(--c-blue), 0 10px 30px -10px rgba(0,19,233,.5)}
+.at-fl .lg{display:block; height:1.05rem; color:var(--c-off-black)}
+.at-fl .lg svg{height:100%; width:auto; display:block}
+.at-fl b{font-weight:600; letter-spacing:.04em; font-size:.85rem}
+@keyframes atfloat{0%,100%{translate:0 0} 50%{translate:0 -8px}}
+@media (max-width:899px){
+  .at-floats{position:static; width:auto; height:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; order:3; margin-top:.75rem}
+  .at-fl{position:static; height:2.1rem; min-width:0; padding:0 .8rem}
+  .at-floats:not(.on) .at-fl{opacity:.35; transform:none}
+  .at-fl .lg{height:.85rem}
+}
+.at-step .at-ph.at-ph--flow{overflow:visible}
+@media (prefers-reduced-motion:reduce){ .at-floats.on .at-fl{animation:none} }
+/* sampling photos */
+.at-shots{display:grid; gap:var(--sp-md); margin-top:var(--sp-2xl)}
+.at-shots figure{margin:0; border-radius:var(--r-md); overflow:hidden; background:var(--c-grey-100)}
+.at-shots img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover}
+.at-shots figcaption{display:grid; grid-template-columns:2rem 1fr; gap:.15rem .6rem; padding:1rem; font-size:var(--t-small); color:var(--text-2)}
+.at-shots figcaption span{grid-row:span 2; font-family:var(--mono); color:var(--c-blue)}
+.at-shots figcaption b{font-weight:500; color:var(--c-off-black); font-size:var(--t-regular)}
+.at-shots img{width:15.5rem; height:auto; aspect-ratio:9/19.5; border-radius:2.7rem; flex:none}
+.at-shots figure{background:none !important; display:flex; flex-direction:column; align-items:center}
+.at-shots figure:not(.at-shot-ph) figcaption{width:15.5rem; padding:1rem 0 0}
+.at-shots figure.at-shot-ph{background:none; display:flex; flex-direction:column; align-items:center}
+.at-shot-phbox{display:flex; flex-wrap:wrap; justify-content:center; gap:1rem}
+.at-shot-ph figcaption{width:15.5rem; padding:1rem 0 0}
+@media (min-width:900px){ .at-shots figure.at-shot-ph{flex-direction:row; align-items:center; justify-content:center; gap:1.5rem} .at-shot-ph figcaption{width:auto; max-width:11rem; padding:0} }
+@media (min-width:900px){ .at-shots{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:var(--sp-xl) 2.5rem} .at-shots figure:not(.at-shot-ph){flex-direction:row; gap:1.5rem} .at-shots figure:not(.at-shot-ph) figcaption{width:auto; max-width:14rem; padding:0} }
+.zp-cam{overflow:hidden}
+.zp-cam img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.zp-scanline{position:absolute; left:12%; right:12%; height:2px; background:#fff; box-shadow:0 0 8px #fff; top:30%; z-index:2; animation:atscan 2.2s ease-in-out infinite alternate}
+@keyframes atscan{to{top:70%}}
+/* map: chains and cities as buttons, tiles in blue and white */
+.at-brands button, .at-cities button{font:inherit; border:0; cursor:pointer}
+#p-athletes .at-brands button{padding:.35rem .75rem; border-radius:var(--r-round); background:var(--c-white); color:var(--c-off-black); font-size:var(--t-tiny)}
+#p-athletes .at-brands button:hover, #p-athletes .at-brands button.on{background:var(--c-blue); color:#fff}
+#p-athletes .at-cities button{font-size:var(--t-tiny); padding:.35rem .7rem; border-radius:var(--r-round); background:var(--c-grey-100); color:var(--text-2)}
+#p-athletes .at-cities button:hover{background:var(--c-blue); color:#fff}
+.at-pc-out{min-height:0 !important; margin-top:.5rem !important}
+.at-partners{margin-top:.6rem !important}
+.at-mapbox .leaflet-tile-pane{filter:grayscale(1) sepia(.25) hue-rotate(185deg) saturate(2.2) brightness(1.04) contrast(.92)}
+/* biomarkers: tap an indicator, a card zooms out of the phone */
+.at-ph--zoom{position:relative}
+.zp-ixl button{display:flex; justify-content:space-between; align-items:center; width:100%; background:none; border:0; border-bottom:1px solid #eef0f4; padding:.5rem 0; font:inherit; color:inherit; cursor:pointer; text-align:left}
+.zp-ixl button:last-child{border-bottom:0}
+.zp-ixl button em{font-style:normal; color:var(--text-3); font-size:.55rem}
+.zp-ixl button.on{color:var(--c-blue)}
+.zp-ixl button::after{content:"\203A"; margin-left:.4rem; color:var(--text-3)}
+.at-zoom{position:absolute; z-index:4; top:12%; left:50%; width:min(19rem,92%); background:#fff; border-radius:1rem; padding:1rem 1.1rem;
+  box-shadow:0 30px 60px -20px rgba(0,19,233,.35), 0 0 0 1px var(--c-grey-200); text-align:left;
+  opacity:0; transform:translateX(-50%) scale(.4); transform-origin:var(--ox,50%) var(--oy,30%); pointer-events:none; transition:opacity .35s var(--ease), transform .45s var(--ease)}
+.at-zoom.on{opacity:1; transform:translateX(-50%) scale(1); pointer-events:auto}
+@media (min-width:900px){ .at-zoom{left:calc(50% + 3.5rem); transform:scale(.4); width:19rem} .at-zoom.on{transform:none} }
+.at-step .at-ph.at-ph--zoom, #at-action .at-step .at-ph{overflow:visible}
+.at-zoom h4{font-size:1.15rem; letter-spacing:-.02em; margin:.1rem 0 .5rem; font-weight:400}
+.at-zoom .x{position:absolute; top:.6rem; right:.6rem; border:0; background:var(--c-grey-100); width:1.7rem; height:1.7rem; border-radius:50%; cursor:pointer}
+.at-zoom .zv{display:flex; justify-content:space-between; padding:.3rem 0; border-bottom:1px solid var(--c-grey-100); font-size:var(--t-small)}
+.at-zoom .zv.bad b{color:#d92d20}
+.at-zoom .zv b{font-weight:500}
+.at-zoom p{font-size:var(--t-small); color:var(--text-2); margin-top:.6rem}
+/* insights: phone with cards that pop out of it */
+.at-ins{position:relative; display:grid; gap:var(--sp-md); justify-items:center}
+.at-ins-ph{display:flex; justify-content:center}
+.at-card{background:#fff; border-radius:1rem; padding:.9rem 1rem; box-shadow:0 24px 50px -20px rgba(0,19,233,.3), 0 0 0 1px var(--c-grey-200); text-align:left; display:grid; gap:.35rem; width:15rem}
+.at-card .zp-k{font-size:var(--t-tiny)}
+.at-big{font-size:1.9rem; letter-spacing:-.03em; line-height:1}
+.at-big small{font-size:var(--t-small); color:var(--text-2); letter-spacing:0}
+.at-tag{justify-self:start; font-size:var(--t-tiny); padding:.2rem .55rem; border-radius:var(--r-round); background:rgba(0,19,233,.08); color:var(--c-blue)}
+.at-tag.r{background:rgba(217,45,32,.1); color:#d92d20}
+.at-popin .at-card{opacity:0; transform:scale(.6); transition:opacity .5s var(--ease), transform .6s cubic-bezier(.2,1.4,.4,1)}
+.at-popin.in .at-card{opacity:1; transform:none}
+.at-popin.in .at-c2{transition-delay:.15s} .at-popin.in .at-c3{transition-delay:.3s} .at-popin.in .at-c4{transition-delay:.45s}
+@media (max-width:899px){ .at-ins{grid-template-columns:1fr 1fr} .at-ins-ph{grid-column:1 / -1} .at-ins .at-card{width:100%} }
+@media (min-width:900px){
+  .at-ins{display:block; height:36rem}
+  .at-ins-ph{position:absolute; left:50%; top:0; transform:translateX(-50%)}
+  .at-ins .at-card{position:absolute}
+  .at-c1{left:calc(50% - 25rem); top:3rem; transform-origin:right center}
+  .at-c2{left:calc(50% - 26rem); top:17rem; transform-origin:right center}
+  .at-c3{left:calc(50% + 9.5rem); top:5rem; transform-origin:left center}
+  .at-c4{left:calc(50% + 10.5rem); top:19rem; transform-origin:left center}
+}
+/* baselining: chart card on a soft blue panel */
+.at-el{border-radius:1.25rem; padding:clamp(1rem,4vw,2.5rem); background:radial-gradient(120% 120% at 0 0,#eef0ff 0,#d9deff 55%,#c3cbff 100%)}
+.at-el-card{background:#fff; border-radius:1rem; padding:1.1rem 1.2rem; box-shadow:0 24px 50px -24px rgba(0,19,233,.35); display:grid; gap:.7rem}
+.at-el-top{display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:var(--t-small)}
+.at-el-top b{font-weight:500}
+.at-el-seg{display:inline-flex; padding:.2rem; border-radius:var(--r-round); background:var(--c-grey-100); font-size:var(--t-tiny)}
+.at-el-seg i{font-style:normal; padding:.25rem .65rem; border-radius:var(--r-round); color:var(--text-2)}
+.at-el-seg i.on{background:#fff; color:var(--c-off-black); box-shadow:0 1px 3px rgba(24,24,24,.1)}
+.at-el-fig{display:flex; gap:2rem}
+.at-el-fig span{font-size:1.6rem; letter-spacing:-.03em; line-height:1.1}
+.at-el-fig small{display:block; font-size:var(--t-tiny); color:var(--text-3); letter-spacing:0}
+.at-el-fig em{font-style:normal; font-size:var(--t-small); color:var(--text-2)}
+.at-el-fig .r{color:#d92d20}
+.at-el .mk-chart text{font-size:8px; fill:var(--text-3)}
+/* action: the recommendation zooms out next to the phone */
+.at-rec-zoom{position:absolute; width:16rem; right:-1rem; bottom:16%; z-index:3; transform-origin:left center}
+.at-rec-zoom b{font-weight:500; font-size:var(--t-regular); line-height:1.3}
+.at-rec-zoom > span:last-child{font-size:var(--t-small); color:var(--text-2)}
+@media (min-width:900px){ .at-rec-zoom{right:auto; left:calc(50% + 4rem)} }
+@media (max-width:899px){ .at-rec-zoom{position:relative; right:auto; bottom:auto; width:100%; margin-top:-3rem} #at-action .at-ph{flex-direction:column; align-items:center} }
+/* get the app */
+.at-dl2{display:grid; gap:var(--sp-xl); align-items:center; border-radius:1.5rem; padding:clamp(1.5rem,5vw,3.5rem); overflow:hidden;
+  background:radial-gradient(120% 140% at 100% 0,#dfe3ff 0,#f3f4ff 45%,#fff 100%); box-shadow:0 0 0 1px var(--c-grey-200)}
+.at-dl2-txt .h2{margin:var(--sp-sm) 0}
+.at-dl2 .at-stores{margin-top:var(--sp-lg)}
+.at-store{flex-direction:row !important; align-items:center; gap:.6rem; background:var(--c-off-black) !important}
+.at-store svg{width:1.5rem; height:1.5rem; flex:none}
+.at-store span{display:flex; flex-direction:column}
+.at-dl2 .at-qr-box{margin-top:var(--sp-lg); padding:var(--sp-md); box-shadow:0 0 0 1px var(--c-grey-200)}
+.at-dl2 .at-qr{width:6rem; height:6rem}
+.at-dl2-ph{display:none; justify-content:center; margin-bottom:calc(-1 * clamp(1.5rem,5vw,3.5rem) - 8rem)}
+@media (min-width:900px){ .at-dl2{grid-template-columns:1.2fr 1fr} .at-dl2-ph{display:flex} }
+
+/* insights, Orreco-style: rows that alternate, a phone with two cards zooming out of it */
+.at-feats{display:grid; gap:var(--sp-2xl)}
+.at-feat{display:grid; gap:var(--sp-lg); align-items:center; text-align:center}
+.at-feat-ph{position:relative; display:flex; justify-content:center; padding:1.5rem 0}
+.at-feat-ph .iph{position:relative; z-index:1}
+.at-dots{position:absolute; inset:-2rem -1rem; z-index:0; pointer-events:none;
+  background:radial-gradient(circle, rgba(0,19,233,.28) 1.4px, transparent 1.6px) 0 0/12px 12px;
+  -webkit-mask:radial-gradient(closest-side, #000 30%, transparent 100%); mask:radial-gradient(closest-side, #000 30%, transparent 100%)}
+.at-feat-t h3{font-size:clamp(1.4rem,3vw,1.9rem); letter-spacing:-.03em; line-height:1.1; margin-bottom:.6rem}
+.at-feat-t p{color:var(--text-2); max-width:38ch; margin-inline:auto}
+.at-zc{position:absolute; z-index:2; width:12.5rem; background:#fff; border-radius:.9rem; padding:.75rem .85rem; text-align:left; display:grid; gap:.3rem;
+  box-shadow:0 24px 50px -18px rgba(0,19,233,.35), 0 0 0 1px var(--c-grey-200); font-size:var(--t-small)}
+.at-zc .zp-k{font-size:var(--t-tiny)}
+.at-zc--tr{left:calc(50% + 3.5rem); top:12%; transform-origin:left center}
+.at-zc--bl{right:calc(50% + 3.5rem); bottom:14%; transform-origin:right center}
+.at-zc--blue{background:var(--c-blue); color:#fff; box-shadow:0 24px 50px -18px rgba(0,19,233,.6)}
+.at-zc--blue .zp-k{color:var(--o-white-80)}
+.at-zc--blue b{font-weight:500; line-height:1.3}
+.at-zv{display:flex; justify-content:space-between; border-bottom:1px solid var(--c-grey-100); padding:.2rem 0}
+.at-zv:last-child{border-bottom:0}
+.at-zv b{font-weight:500} .at-zv b.r{color:#d92d20}
+.at-popin .at-zc{opacity:0; transform:scale(.5); transition:opacity .5s var(--ease), transform .7s cubic-bezier(.2,1.3,.4,1)}
+.at-popin.in .at-zc{opacity:1; transform:none}
+.at-popin.in .at-zc--bl{transition-delay:.2s}
+@media (max-width:899px){ .at-zc{width:10.5rem; font-size:var(--t-tiny)} .at-zc--tr{left:auto; right:0} .at-zc--bl{right:auto; left:0} .at-zc .at-big{font-size:1.4rem} }
+@media (min-width:900px){
+  .at-feats{gap:var(--sp-xl)}
+  .at-feat{grid-template-columns:1fr 1fr; gap:var(--sp-3xl); text-align:left}
+  .at-feat-t p{margin-inline:0}
+  .at-feat--r .at-feat-ph{order:2}
+}
+
+.at-sample-ph .at-ph{display:flex; justify-content:safe center; gap:var(--sp-xl); overflow-x:auto; padding:.5rem 0 1rem}
+#at-sample .at-shots{margin-top:var(--sp-xl)}
+/* the five-step process diagram: laptop only */
+/* hero: the black-and-white swab photo behind everything, text in white */
+.at-hero{position:relative; background:#0b0b0c; color:#fff; border-bottom:0}
+.at-hero-photo{position:absolute; z-index:0; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none}
+.at-hero::after{content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.35) 100%)}
+.at-hero .wrap{position:relative; z-index:1}
+#p-athletes .at-hero .eyebrow{color:rgba(255,255,255,.75)}
+@media (max-width:899px){ #p-athletes .sol-map, .at-hero .at-trio{display:none}
+  .at-hero{padding-bottom:var(--sp-3xl)}
+  .at-hero::after{background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,.6) 100%)}
+}
+.zp-scr input.zp-pcin{font:inherit; font-size:.62rem; color:var(--c-off-black); width:100%; box-sizing:border-box; outline:none}
+.zp-scr input.zp-pcin:focus{border-color:var(--c-blue)}
+
+#at-download{padding-top:var(--sp-sm) !important}
+#at-pricing{padding-bottom:var(--sp-md) !important}
+.at-bpts{list-style:none; padding:0; margin:0; display:grid; gap:.9rem; counter-reset:bp}
+.at-bpts li{counter-increment:bp; display:grid; grid-template-columns:2rem 1fr; gap:.1rem .6rem; color:var(--text-2); font-size:var(--t-small)}
+.at-bpts li::before{content:"0" counter(bp); grid-row:span 2; font-family:var(--mono); color:var(--c-blue)}
+.at-bpts b{font-weight:500; color:var(--c-off-black); font-size:var(--t-regular)}
+#at-baseline .at-feat-t{text-align:left}
+@media (min-width:900px){
+  #at-sample .at-shots{gap:var(--sp-xl) 2rem}
+  #at-sample .at-shots .iph, #at-sample .at-shots img.at-shot-photo{width:14rem}
+  #at-sample .at-shot-phbox{gap:.75rem}
+  #at-sample .at-shots figure.at-shot-ph{gap:1.25rem}
+  #at-sample .at-shot-ph figcaption{max-width:9rem}
+}
+#at-sample .at-shots img.zp-snap{display:block; width:100%; height:5.5rem; aspect-ratio:auto; object-fit:cover; border-radius:.8rem; margin-top:.2rem; flex:none}
+
+/* insights as click-through: one phone at a time, text under it */
+#at-app .at-feat{display:none; grid-template-columns:1fr !important; text-align:center; gap:var(--sp-md)}
+#at-app .at-feat.on{display:grid}
+#at-app .at-feat--r .at-feat-ph{order:0}
+#at-app .at-feat-t{max-width:34rem; margin:0 auto}
+#at-app .at-feat-t p{margin-inline:auto}
+.at-ins-nav{display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:var(--sp-lg)}
+.at-ins-dots{display:flex; gap:.35rem}
+.at-ins-dots i{width:.45rem; height:.45rem; border-radius:50%; background:var(--c-grey-300); transition:all .3s var(--ease)}
+.at-ins-dots i.on{width:1.3rem; border-radius:1rem; background:var(--c-blue)}
+#at-app .at-feat.on .at-feat-ph .iph{animation:atin .45s var(--ease)}
+#at-app .at-feat.on .at-feat-t{animation:atin .45s var(--ease) .1s both}
+@keyframes atin{from{opacity:0; transform:translateY(12px)}}
+#at-baseline .at-feat-ph{padding:2.5rem 0}
+.at-bcard{position:relative; z-index:1; width:min(100%,30rem); background:#fff; border-radius:1.1rem; padding:1.1rem 1.2rem; display:grid; gap:.7rem;
+  box-shadow:0 30px 60px -28px rgba(0,19,233,.4), 0 0 0 1px var(--c-grey-200)}
+.at-bcard .mk-chart{height:11rem}
+#at-baseline .at-zc--tr{left:auto; right:-2rem; top:-3.25rem}
+#at-baseline .at-zc--bl{right:auto; left:-1rem; bottom:-2.75rem}
+#at-baseline .at-feat-ph{padding-bottom:4rem; padding-top:4.5rem}
+@media (max-width:899px){ #at-baseline .at-zc--tr{right:0} #at-baseline .at-zc--bl{left:0} #at-baseline .at-feat-t{margin-top:3rem} }
+.hero-eyebrow{display:block; color:var(--o-white-80); margin-bottom:var(--sp-md)}
+/* athlete hero text set like the Team Solution hero */
+.at-hero .wrap > div:first-child{gap:var(--sp-lg); max-width:min(46ch,100%)}
+.at-hero h1{font-size:calc(var(--h2) * 0.72); line-height:1.05; letter-spacing:-.03em; margin:0; max-width:none; text-wrap:balance}
+.at-hero .btn-row{margin-top:var(--sp-sm)}
+.at-hero .at-cities{margin-top:0}
+.menu-panel a{white-space:nowrap}
+.at-map-off{background:none !important; padding:0 !important}
+.at-map-ph{position:absolute; inset:0; width:100%; height:100%; display:block}
+.at-map-ph text{font-family:var(--sans)}
+.at-map-tag{position:absolute; left:.75rem; top:.75rem; font-size:var(--t-tiny); padding:.2rem .55rem; border-radius:var(--r-round); background:rgba(255,255,255,.85); color:var(--text-3)}
+.at-map-btn{position:absolute; right:.75rem; bottom:.75rem}
+#at-download .at-dl2-ph{display:none !important}
+@media (min-width:900px){ #at-download .at-dl2{grid-template-columns:1fr} }
+.steplabel-tag .tag-pl{display:inline-flex; align-items:center; min-height:2rem; padding-left:.6rem}
+
+/* Partner Solution (/partners) */
+#p-partners .sec{padding-block:var(--sp-2xl)}
+#p-partners .hd{margin-bottom:var(--sp-xl)}
+.pt-grid{display:grid; gap:var(--sp-md)}
+.pt-card{padding:var(--sp-lg); border-radius:var(--r-md); background:var(--c-grey-100); display:grid; gap:.5rem; align-content:start}
+.pt-card h3{font-size:var(--t-large); letter-spacing:-.01em}
+.pt-card p{color:var(--text-2); font-size:var(--t-small)}
+.pt-n{font-family:var(--mono); color:var(--c-blue); font-size:var(--t-small)}
+.pt-two{display:grid; gap:var(--sp-xl)}
+.pt-crit{list-style:none; padding:0; margin:0; display:grid; gap:.6rem; counter-reset:pc}
+.pt-crit li{counter-increment:pc; display:grid; grid-template-columns:1.4rem 1fr; column-gap:.9rem; gap:.15rem .8rem; padding:1rem 1.1rem; border-radius:var(--r-md); background:#fff; color:var(--text-2); font-size:var(--t-small)}
+.pt-crit li::before{content:"\2713"; grid-row:span 2; width:1.4rem; height:1.4rem; border-radius:.35rem; background:var(--c-blue); color:#fff; display:grid; place-items:center; font-size:.85rem; font-weight:600}
+.pt-crit b{font-weight:500; color:var(--c-off-black); font-size:var(--t-regular)}
+.pt-ph{display:inline-block; padding:0 .35rem; border-radius:.3rem; background:rgba(0,19,233,.1); color:var(--c-blue); font-family:var(--mono); font-size:.9em}
+.pt-model--alt .pt-ph{background:rgba(255,255,255,.2); color:#fff}
+.pt-models{display:grid; gap:var(--sp-md)}
+.pt-model{padding:var(--sp-xl); border-radius:var(--r-md); border:var(--stroke) solid var(--c-grey-200); display:flex; flex-direction:column; gap:.7rem}
+.pt-model h3{font-size:clamp(1.4rem,3vw,1.8rem); letter-spacing:-.02em; line-height:1.1}
+.pt-model p{color:var(--text-2)}
+.pt-model ul{list-style:none; padding:0; margin:.4rem 0 0; display:grid; gap:.4rem; font-size:var(--t-small)}
+.pt-model li::before{content:"\2713"; color:var(--c-blue); margin-right:.5rem}
+.pt-k{font-size:var(--t-tiny); letter-spacing:.09em; text-transform:uppercase; color:var(--text-3)}
+.pt-model--alt{background:var(--c-blue); color:#fff; border-color:var(--c-blue)}
+.pt-model--alt p, .pt-model--alt .pt-k{color:var(--o-white-80)}
+.pt-model--alt li::before{color:#fff}
+@media (min-width:900px){
+  .pt-grid{grid-template-columns:repeat(4,1fr)}
+  .pt-two{grid-template-columns:1fr 1.3fr; align-items:start}
+  .pt-models{grid-template-columns:1fr 1fr}
+}
+button.pt-model{font:inherit; text-align:left; cursor:pointer; background:#fff; color:inherit; transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease)}
+button.pt-model:hover{border-color:var(--c-blue)}
+button.pt-model.pt-model--alt{background:var(--c-blue); color:#fff; border-color:var(--c-blue)}
+.pt-cta{margin-top:var(--sp-lg)}
+
+/* partner models: two quiet columns, a hairline on top, one big figure each */
+.pt-two-m{display:grid; gap:var(--sp-2xl)}
+.pt-m{display:flex; flex-direction:column; gap:.8rem; padding-top:var(--sp-lg); border-top:1px solid var(--c-off-black)}
+.pt-m-k{display:flex; align-items:center; gap:.6rem; font-size:var(--t-tiny); letter-spacing:.09em; text-transform:uppercase; color:var(--text-2)}
+.pt-m-k span{font-family:var(--mono); color:var(--c-blue); letter-spacing:0}
+.pt-m-k em{font-style:normal; letter-spacing:.06em; padding:.1rem .55rem; border-radius:var(--r-round); border:1px solid var(--c-grey-300); color:var(--text-2)}
+.pt-m h3{font-size:clamp(1.4rem,3.5vw,1.9rem); letter-spacing:-.03em; line-height:1.1}
+.pt-m-big{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.3rem 0}
+.pt-m-big b{font-weight:400; font-size:clamp(3rem,8vw,4.5rem); letter-spacing:-.05em; line-height:.9; color:var(--c-off-black)}
+.pt-m-big span{font-size:var(--t-small); color:var(--text-2); max-width:22ch}
+.pt-m p{color:var(--text-2); font-size:var(--t-small); max-width:44ch}
+.pt-m-list{list-style:none; padding:0; margin:.3rem 0 0; display:grid; gap:.45rem; font-size:var(--t-small)}
+.pt-m-list li{display:grid; grid-template-columns:1.1rem 1fr; gap:.5rem}
+.pt-m-list li::before{content:"\2713"; color:var(--c-off-black)}
+@media (min-width:900px){ .pt-two-m{grid-template-columns:1fr 1fr; gap:var(--sp-3xl)} }
+/* athlete hero: full-height video like the Team Solution hero, copy at the bottom left */
+.at-hero{min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; padding:0}
+.at-hero .wrap{flex:1 1 auto; padding-top:calc(var(--navh) + var(--section-md)); padding-bottom:var(--section-md)}
+.at-hero::after{background:linear-gradient(to top, rgba(3,7,18,.82), rgba(3,7,18,.15) 55%, rgba(3,7,18,0) 80%) !important}
+@media (min-width:900px){
+  .at-hero .wrap{align-items:end; padding-bottom:0}
+  .at-hero .wrap > div:first-child{padding-bottom:var(--section-md)}
+}
+@media (max-width:899px){
+  .at-hero .wrap{display:flex; flex-direction:column; justify-content:flex-end}
+}
+/* partner criteria: a checklist card floating on a soft tile */
+.pt-ck-wrap{display:grid; gap:var(--sp-xl); align-items:center}
+.pt-ck-tile{border-radius:16px; background:radial-gradient(120% 120% at 0 0,#f4f5ff 0,#e6e9ff 60%,#d6dbff 100%); padding:clamp(1.5rem,5vw,3.5rem); display:flex; justify-content:center}
+.pt-ck{width:min(100%,26rem); background:#fff; border-radius:14px; padding:1.1rem 1.2rem; box-shadow:0 20px 50px -20px rgba(3,7,18,.3); display:grid; gap:.2rem}
+.pt-ck-top{display:flex; justify-content:space-between; align-items:center; padding-bottom:.6rem; border-bottom:1px solid var(--c-grey-100)}
+.pt-ck-top b{font-weight:500}
+.pt-ck-top span{font-size:var(--t-tiny); color:var(--c-blue); background:rgba(0,19,233,.08); padding:.15rem .55rem; border-radius:var(--r-round)}
+.pt-ck-row{display:grid; grid-template-columns:1.5rem 1fr auto; gap:.8rem; align-items:center; padding:.75rem 0; border-bottom:1px solid var(--c-grey-100)}
+.pt-ck-box{width:1.5rem; height:1.5rem; border-radius:.4rem; background:var(--c-blue); color:#fff; display:grid; place-items:center; font-size:.8rem}
+.pt-ck-t{display:flex; flex-direction:column; gap:.1rem; min-width:0}
+.pt-ck-t b{font-weight:500; font-size:var(--t-small)}
+.pt-ck-t small{font-size:var(--t-tiny); color:var(--text-3)}
+.pt-ck-v{font-size:var(--t-small); white-space:nowrap; padding:.25rem .65rem; border-radius:var(--r-round); background:var(--c-grey-100); color:var(--c-off-black)}
+.pt-ck-v .pt-ph{background:none; padding:0}
+.pt-ck-foot{display:flex; justify-content:space-between; align-items:center; padding-top:.7rem; font-size:var(--t-small); color:var(--text-2)}
+.pt-ck-foot em{font-style:normal; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--c-blue); color:#fff; display:grid; place-items:center; font-size:.8rem}
+@media (min-width:900px){ .pt-ck-wrap{grid-template-columns:1fr 1.2fr} .pt-ck-wrap .hd{margin-bottom:0} }
+/* partner benefits, ElevenLabs-style: soft tiles with one floating card, text underneath */
+.pt-why{display:grid; gap:var(--sp-xl) var(--sp-md); grid-template-columns:1fr}
+.pt-why-c{margin:0; display:flex; flex-direction:column; gap:var(--sp-md)}
+.pt-why-t{border-radius:16px; background:#eef0f4; min-height:13rem; display:flex; align-items:center; justify-content:center; padding:2.5rem var(--sp-md)}
+.pt-why-t--blue{background:radial-gradient(120% 120% at 0 0,#f4f5ff 0,#e2e6ff 60%,#ccd3ff 100%)}
+.pt-why-f{width:min(15rem,90%); background:rgba(255,255,255,.96); border-radius:14px; padding:.9rem 1rem; display:flex; flex-direction:column; gap:.4rem;
+  box-shadow:0 16px 44px rgba(3,7,18,.16); transition:transform .6s var(--ease)}
+.pt-why-c:hover .pt-why-f{transform:translateY(-4px)}
+.pt-why-f > b{font-weight:400; font-size:1.15rem; letter-spacing:-.02em; display:flex; align-items:center; gap:.45rem}
+.pt-why-r{display:flex; justify-content:space-between; gap:.6rem; font-size:.8rem; padding-top:.4rem; border-top:1px solid var(--c-grey-100)}
+.pt-why-r em{font-style:normal; color:var(--c-blue); white-space:nowrap}
+.pt-why-big{font-size:2.8rem !important; letter-spacing:-.05em !important; line-height:.95; color:var(--c-blue)}
+.pt-pin{width:.8rem; height:.8rem; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--c-blue); flex:none}
+.pt-why-c figcaption{display:flex; flex-direction:column; gap:.3rem}
+.pt-why-c figcaption b{font-weight:400; font-size:var(--t-large); letter-spacing:-.02em}
+.pt-why-c figcaption span{font-size:var(--t-small); color:var(--text-2)}
+@media (min-width:640px){ .pt-why{grid-template-columns:1fr 1fr} }
+@media (min-width:1100px){ .pt-why{grid-template-columns:repeat(4,1fr)} }
+/* partner models in the same tile style as the benefits */
+.pt-mods{display:grid; gap:var(--sp-xl) var(--sp-md)}
+.pt-mod-t{position:relative; min-height:17rem}
+.pt-mod-chip{position:absolute; top:1rem; left:1rem; font-size:.75rem; padding:.2rem .65rem; border-radius:var(--r-round); background:rgba(255,255,255,.85); color:var(--text-2)}
+.pt-mod-chip--earn{background:var(--c-blue); color:#fff}
+.pt-mod-list{list-style:none; padding:0; margin:.4rem 0 0; display:grid; gap:.4rem; font-size:var(--t-small)}
+.pt-mod-list li{display:grid; grid-template-columns:1.1rem 1fr; gap:.5rem}
+.pt-mod-list li::before{content:"\2713"; color:var(--c-blue)}
+@media (min-width:900px){ .pt-mods{grid-template-columns:1fr 1fr} }
+/* Partner page uses the homepage components; only the column counts differ */
+@media (min-width:1025px){ .pw-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))} .saliva-proof .saliva-proof-figs.pt-figs4{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:1024px){ .saliva-proof .saliva-proof-figs.pt-figs4{grid-template-columns:1fr 1fr} }
+.pt-feat2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:899px){ .pt-feat2{grid-template-columns:1fr} }
+/* partner criteria: a plain checklist with hairlines, value on the right */
+.pt-cl-wrap{display:grid; gap:var(--sp-lg)}
+.pt-cl{list-style:none; padding:0; margin:0; border-top:var(--stroke) solid var(--c-grey-300)}
+.pt-cl li{display:grid; grid-template-columns:1.6rem 1fr auto; gap:1rem; align-items:center; padding:1.15rem 0; border-bottom:var(--stroke) solid var(--c-grey-300)}
+.pt-cl-ck{width:1.6rem; height:1.6rem; border-radius:50%; background:var(--c-blue); color:#fff; display:grid; place-items:center; font-size:.8rem}
+.pt-cl-t{display:flex; flex-direction:column; gap:.15rem}
+.pt-cl-t b{font-weight:400; font-size:var(--t-large); letter-spacing:-.02em}
+.pt-cl-t small{font-size:var(--t-small); color:var(--text-2)}
+.pt-cl-v{font-size:var(--t-large); letter-spacing:-.02em; color:var(--c-blue); white-space:nowrap}
+@media (min-width:900px){ .pt-cl-wrap{grid-template-columns:1fr 1.3fr; gap:var(--sp-3xl); align-items:start} .pt-cl-wrap .hd{margin-bottom:0} }
+@media (max-width:520px){ .pt-cl li{grid-template-columns:1.6rem 1fr} .pt-cl-v{grid-column:2; font-size:var(--t-regular)} }
+/* partner benefits: photo on one side, a numbered list on the other */
+.pt-bl{display:grid; gap:var(--sp-xl); align-items:center}
+.pt-bl-pic{position:relative; border-radius:16px; overflow:hidden; aspect-ratio:4/5; max-height:34rem}
+.pt-bl-pic img{width:100%; height:100%; object-fit:cover; display:block}
+.pt-bl-float{position:absolute; left:1rem; bottom:1rem; width:auto; min-width:12rem}
+.pt-bl-list{list-style:none; padding:0; margin:0; border-top:var(--stroke) solid var(--c-grey-200)}
+.pt-bl-list li{display:grid; grid-template-columns:2.5rem 1fr; gap:1rem; padding:1.3rem 0; border-bottom:var(--stroke) solid var(--c-grey-200)}
+.pt-bl-n{font-size:var(--t-small); color:var(--c-blue); font-variant-numeric:tabular-nums; padding-top:.25rem}
+.pt-bl-list b{display:block; font-weight:400; font-size:var(--t-large); letter-spacing:-.02em; margin-bottom:.25rem}
+.pt-bl-list span:not(.pt-bl-n){font-size:var(--t-small); color:var(--text-2)}
+@media (min-width:900px){ .pt-bl{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:var(--sp-3xl)} }
+@media (max-width:899px){ .pt-bl-pic{aspect-ratio:4/3} }
+
+/* round 4 (Nadine, 8 Dec): process with phones, what we do, consent, mobile insights rows, recommendations */
+.at-what{display:none}
+.at-what-h{font-size:clamp(1.9rem,8vw,2.6rem); letter-spacing:-.035em; line-height:1.05; margin:.6rem 0 .8rem}
+.at-what-p{color:var(--text-2); max-width:40ch}
+.at-what-flow{list-style:none; padding:0; margin:var(--sp-lg) 0 0; display:grid; gap:0; position:relative}
+.at-what-flow::before{content:""; position:absolute; left:1.35rem; top:1.6rem; bottom:1.6rem; width:2px; background:linear-gradient(var(--c-blue),rgba(0,19,233,.15))}
+.at-what-flow li{position:relative; display:grid; grid-template-columns:2.7rem 1fr; gap:1rem; align-items:center; padding:.75rem 0}
+.at-what-flow li::before{content:""; grid-row:1 / span 2; width:2.7rem; height:2.7rem; border-radius:50%; background:#fff; border:2px solid var(--c-blue); box-shadow:0 0 0 6px var(--c-white); position:relative; z-index:1}
+.at-what-flow b{grid-column:2; font-weight:400; font-size:2.6rem; letter-spacing:-.05em; line-height:1; color:var(--c-blue); display:flex; align-items:baseline; gap:.4rem}
+.at-what-flow b small{font-size:var(--t-regular); letter-spacing:0; color:var(--c-off-black)}
+.at-what-flow span{grid-column:2; font-size:var(--t-small); color:var(--text-2)}
+.at-proc-g{display:grid; gap:var(--sp-xl); align-items:center}
+.at-proc-l{list-style:none; padding:0; margin:0; border-top:var(--stroke) solid var(--c-grey-200)}
+.at-proc-l a{display:grid; grid-template-columns:2.4rem 1fr; gap:1rem; padding:1.1rem 0; border-bottom:var(--stroke) solid var(--c-grey-200); color:inherit; text-decoration:none; transition:background .2s var(--ease)}
+.at-proc-l a:hover{background:var(--c-grey-100)}
+.at-proc-l .n{display:inline-grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--c-blue); color:#fff; font-size:var(--t-tiny); font-variant-numeric:tabular-nums}
+.at-proc-l b{display:block; font-weight:400; font-size:var(--t-large); letter-spacing:-.02em}
+.at-proc-l a > span:last-child{font-size:var(--t-small); color:var(--text-2)}
+.at-proc-ph{position:relative; min-height:34rem; display:flex; align-items:flex-end; justify-content:center; overflow:visible}
+.at-proc-ph .at-trio{margin:0; width:100%}
+.at-proc-ph .at-trio > div{transition:translate .1s linear}
+@media (min-width:900px){ .at-proc-g{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:var(--sp-3xl)} }
+@media (max-width:899px){ .at-proc{display:none} .at-what{display:block; padding-block:var(--sp-xl) 0 !important} }
+.zp-consent{position:absolute; inset:0; z-index:5; background:rgba(3,7,18,.45); display:flex; align-items:flex-end}
+.zp-consent[hidden]{display:none}
+.zp-consent-box{width:100%; background:#fff; border-radius:1.2rem 1.2rem 0 0; padding:1rem .9rem 1.2rem; display:flex; flex-direction:column; gap:.45rem; animation:ptin .3s var(--ease)}
+.zp-consent-box b{font-weight:600; font-size:.8rem; line-height:1.25}
+.zp-consent-d{font-size:.62rem; padding:.35rem .5rem; border-radius:.5rem; background:var(--c-grey-100)}
+.zp-consent-s{font-size:.55rem; color:var(--text-2)}
+.zp-scr button.zp-btn--ghost{color:var(--c-off-black)}
+.at-ixrows{display:none}
+.at-ixrows-k{font-size:var(--t-small); color:var(--text-2); margin-bottom:.6rem}
+.at-ixr{background:#fff; border-radius:var(--r-md); padding:.9rem 1rem; display:grid; gap:.4rem; margin-bottom:.5rem}
+.at-ixr-h{display:flex; justify-content:space-between; align-items:center; gap:1rem}
+.at-ixr-h > span{display:flex; align-items:center; gap:.45rem; min-width:0}
+.at-ixr-h b{font-weight:500}
+.at-ixr-h small{font-size:var(--t-tiny); color:var(--text-3)}
+.at-ixr-h em{font-style:normal; font-size:var(--t-small); color:var(--text-2); white-space:nowrap}
+.at-ixr.bad .at-ixr-h em{color:#d92d20}
+.at-ixr .mk-chart{width:100%; height:auto}
+.at-ixr-s{font-size:var(--t-tiny); color:var(--text-2)}
+.at-recs{display:none; gap:.6rem}
+.at-rec{background:#fff; border-radius:var(--r-md); padding:1rem; display:grid; gap:.35rem}
+.at-rec-k{display:flex; align-items:center; gap:.4rem; font-size:var(--t-tiny); color:var(--text-3); text-transform:uppercase; letter-spacing:.08em}
+.at-rec b{font-weight:500}
+.at-rec > span:last-child{font-size:var(--t-small); color:var(--text-2)}
+.sl-m{display:none}
+@media (max-width:899px){
+  #at-indicators, #at-app .at-feats, #at-app .at-ins-nav{display:none !important}
+  .at-ixrows{display:block}
+  .sl-d{display:none} .sl-m{display:block}
+  #at-baseline .at-feat-ph{display:none}
+  #at-baseline .at-feat-t{margin-top:0 !important}
+  #at-action .at-ph{display:none !important}
+  .at-recs{display:grid; margin-top:var(--sp-lg)}
+}
+.at-loc{margin-top:.5rem}
+/* scan screen: the salivette stands upright, cap at the top, as in a real scan */
+.zp-cam img{transform:scaleX(-1)}
+.at-ixrows-k{display:flex; justify-content:space-between; gap:1rem; align-items:center}
+.at-ixr-lg{display:inline-flex; align-items:center; gap:.35rem; font-size:var(--t-tiny); color:var(--text-3)}
+.at-ixr-lg i{width:.8rem; height:.55rem; background:#e8eaff; border-radius:2px}
+.at-ixr-h > span > span{display:flex; flex-direction:column; line-height:1.2}
+.at-ixr-ch{display:block; width:100%; height:3.6rem}
+.at-ixr-x{display:flex; justify-content:space-between; font-size:.65rem; color:var(--text-3); margin-top:-.2rem}
+/* mobile insights: a few pop-up cards, no phone */
+.at-pops{display:none}
+@media (max-width:899px){
+  .at-ixrows{display:none !important}
+  .at-pops{display:grid; grid-template-columns:1fr 1fr; gap:.7rem; align-items:start; padding:.5rem 0 1rem}
+  .at-pops .at-zc{position:relative; width:auto; left:auto; right:auto; top:auto; bottom:auto; font-size:var(--t-small)}
+  .at-pop1{transform-origin:left bottom} .at-pop2{margin-top:2.2rem; transform-origin:right bottom}
+  .at-pop3{margin-top:-1.4rem; transform-origin:left top} .at-pop4{transform-origin:right top}
+  .at-pops .at-big{font-size:1.6rem}
+  .at-popin.in .at-pop2{transition-delay:.15s} .at-popin.in .at-pop3{transition-delay:.3s} .at-popin.in .at-pop4{transition-delay:.45s}
+}
+.at-sol{padding:var(--sp-xl) 0 0 !important; background:none}
+.at-proc .at-proc-g{align-items:end}
+.at-proc .at-proc-ph{min-height:28rem}
+/* round 5: the content changes from the mobile list apply to the laptop too */
+.at-what{display:block !important}
+#at-indicators, #at-app .at-feats, #at-app .at-ins-nav{display:none !important}
+.sl-d{display:none !important} .sl-m{display:block !important}
+#at-baseline .at-feat-ph{display:none !important}
+#at-baseline .at-feat{grid-template-columns:1fr !important}
+#at-baseline .at-feat-t{margin-top:0 !important}
+#at-action .at-ph{display:none !important}
+.at-recs{display:grid !important; margin-top:var(--sp-lg)}
+@media (min-width:900px){
+  .at-what{padding-block:var(--sp-2xl) !important}
+  .at-what .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 var(--sp-3xl); align-items:start}
+  .at-what .eyebrow, .at-what-h, .at-what-p{grid-column:1}
+  .at-what-flow{grid-column:2; grid-row:1 / span 3; margin-top:0}
+  .at-pops{display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--sp-md); align-items:start; max-width:62rem}
+  .at-pops .at-zc{position:relative; width:auto; left:auto; right:auto; top:auto; bottom:auto}
+  .at-pop2, .at-pop4{margin-top:2.5rem}
+  .at-popin.in .at-pop2{transition-delay:.15s} .at-popin.in .at-pop3{transition-delay:.3s} .at-popin.in .at-pop4{transition-delay:.45s}
+  .at-recs{grid-template-columns:repeat(3,1fr); gap:var(--sp-md)}
+  #at-action .at-step--top{grid-template-columns:1fr}
+}
+#at-points + #at-indicators + #at-app, #at-points ~ #at-app{margin-top:var(--sp-xl)}
+/* mobile: the five process steps in the circle-and-line layout; "What we do" stays on the laptop */
+.at-procm{display:none}
+@media (max-width:899px){
+  .at-what .at-what-flow{display:none}
+  .at-what{padding-bottom:0 !important}
+  .at-procm{display:block; padding-block:var(--sp-sm) var(--sp-lg) !important}
+  .at-procm-flow li{display:block; padding:.7rem 0}
+  .at-procm-flow a{display:grid; grid-template-columns:2.7rem 1fr; gap:.15rem 1rem; color:inherit; text-decoration:none}
+  .at-procm-flow li::before{display:none}
+  .at-procm-flow i{grid-row:1 / span 2; width:2.7rem; height:2.7rem; border-radius:50%; background:#fff; border:2px solid var(--c-blue); box-shadow:0 0 0 6px var(--c-white);
+    display:grid; place-items:center; font-style:normal; font-size:var(--t-small); color:var(--c-blue); position:relative; z-index:1}
+  .at-procm-flow b{grid-column:2; font-size:1.35rem; letter-spacing:-.02em; color:var(--c-off-black); display:block}
+  .at-procm-flow span{grid-column:2}
+}
+
+@media (max-width:899px){ #p-product .sol-map{display:none} }
+/* insights: a dashboard-style chart as the main card */
+.at-dash{width:auto !important}
+.at-dash-top{display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap}
+.at-dash-lg{display:flex; gap:.7rem; flex-wrap:wrap; font-size:.68rem; color:var(--text-2)}
+.at-dash-lg span{display:inline-flex; align-items:center; gap:.3rem}
+.at-dash-lg i{width:.6rem; height:.6rem; border-radius:2px}
+.at-dash-lg i.b{width:.9rem; background:#e3e6fb; border:1px solid #c5cbf5}
+.at-dash-lg i.g{background:#c9c9c9} .at-dash-lg i.r{background:#a8322d}
+.at-dash-ch{display:block; width:100%; height:auto}
+.at-dash-ch text{font-size:8.5px; fill:#8a8a8a; font-family:var(--sans)}
+.at-pops .at-pop2{margin-top:0 !important}
+@media (max-width:899px){
+  .at-pops{grid-template-areas:"c c" "a b" "d d"}
+  .at-pop1{grid-area:a} .at-pop2{grid-area:c} .at-pop3{grid-area:b; margin-top:0 !important} .at-pop4{grid-area:d}
+}
+@media (min-width:900px){
+  .at-pops{grid-template-columns:1fr 2.2fr 1fr !important; grid-template-areas:"a c d" "b c d"; max-width:none !important}
+  .at-pop1{grid-area:a} .at-pop2{grid-area:c} .at-pop3{grid-area:b} .at-pop4{grid-area:d; margin-top:0 !important; align-self:center}
+}
+/* Partner page: what we do, with the partner flow in the circle-and-line layout */
+.pt-what .pt-flow{list-style:none; padding:0; margin:var(--sp-lg) 0 0; display:grid; position:relative}
+.pt-what .pt-flow::before{content:""; position:absolute; left:1.35rem; top:1.6rem; bottom:1.6rem; width:2px; background:linear-gradient(var(--c-blue),rgba(0,19,233,.15))}
+.pt-flow li{display:grid; grid-template-columns:2.7rem 1fr; gap:.15rem 1rem; padding:.7rem 0; position:relative}
+.pt-flow i{grid-row:1 / span 2; width:2.7rem; height:2.7rem; border-radius:50%; background:#fff; border:2px solid var(--c-blue); box-shadow:0 0 0 6px var(--c-white);
+  display:grid; place-items:center; font-style:normal; font-size:var(--t-small); color:var(--c-blue); position:relative; z-index:1}
+.pt-flow b{font-weight:400; font-size:1.35rem; letter-spacing:-.02em}
+.pt-flow span{font-size:var(--t-small); color:var(--text-2)}
+@media (min-width:900px){ .pt-what .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 var(--sp-3xl); align-items:start}
+  .pt-what .eyebrow, .pt-what .at-what-h, .pt-what .at-what-p{grid-column:1} .pt-what .pt-flow{grid-column:2; grid-row:1 / span 3; margin-top:0} }
+/* onboarding: connecting a wearable switches to that provider's own permission screen */
+.zp-consent{background:none !important; align-items:stretch !important}
+.zp-auth{--ab:#000; --af:#fff; --aa:#fff; position:absolute; inset:0; background:var(--ab); color:var(--af); display:flex; flex-direction:column; gap:.55rem;
+  padding:2.2rem .95rem 1rem; animation:ptin .3s var(--ease); text-align:left}
+.zp-auth-top{display:flex; justify-content:space-between; align-items:center; font-size:.55rem; opacity:.7}
+.zp-auth .zp-x{color:inherit; font-size:.6rem}
+.zp-auth-logo{height:1.4rem; margin:1rem 0 .4rem; color:var(--af)}
+.zp-auth-logo .lg{display:block; height:100%; color:var(--af)}
+.zp-auth-logo svg{height:100% !important; width:auto !important; display:block; filter:brightness(0) invert(var(--inv,0))}
+.zp-auth-logo b{color:var(--af)}
+.zp-auth-logo b{font-size:1.1rem; font-weight:700; letter-spacing:.06em}
+.zp-auth-t{font-size:.95rem; font-weight:500; line-height:1.2; letter-spacing:-.01em}
+.zp-auth-k{font-size:.55rem; opacity:.7; margin-top:.3rem}
+.zp-auth-l{list-style:none; padding:0; margin:0; display:grid; gap:.3rem; font-size:.62rem}
+.zp-auth-l li{display:flex; gap:.45rem; align-items:center; padding:.45rem .55rem; border-radius:.5rem; background:color-mix(in srgb, var(--af) 9%, transparent)}
+.zp-auth-l li::before{content:"\2713"; font-size:.6rem; color:var(--aa)}
+.zp-auth-s{font-size:.52rem; opacity:.7}
+.zp-scr button.zp-auth-btn{width:100%; border-radius:var(--r-round); padding:.6rem; font-size:.65rem; background:var(--aa); color:var(--ab); border:0}
+.zp-scr button.zp-auth-btn--2{background:transparent; color:var(--af); border:1px solid color-mix(in srgb, var(--af) 30%, transparent)}
+@media (min-width:900px){ #p-athletes .at-what{padding-bottom:var(--sp-md) !important} #p-athletes .at-proc{padding-top:var(--sp-md) !important} }
+/* app download */
+.at-dl{display:grid; gap:var(--sp-xl); align-items:center}
+.at-stores{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:var(--sp-lg)}
+.at-store{display:inline-flex; flex-direction:column; justify-content:center; min-width:10rem; padding:.55rem 1.1rem; border-radius:.7rem; background:var(--c-blue); color:#fff; text-decoration:none; line-height:1.15}
+.at-store small{font-size:.65rem; color:var(--o-white-60)}
+.at-store b{font-size:1.05rem; font-weight:500}
+.at-qr-box{display:none; align-items:center; gap:var(--sp-lg); padding:var(--sp-lg); border-radius:var(--r-md); background:#fff; max-width:24rem}
+.at-qr{width:8rem; height:8rem; flex:none}
+.at-qr-box p{font-size:var(--t-small); color:var(--text-2)}
+@media (min-width:900px){ .at-dl{grid-template-columns:1fr auto} .at-qr-box{display:flex} }
+.zp-scr.dk .zp-btn:not(.zp-btn--glass), .iph--dark .zp-btn:not(.zp-btn--glass){background:#fff; color:var(--c-blue)}
+.zp-scr.dk button.zp-btn:not(.zp-btn--glass){color:var(--c-blue)}
+.zp-scr.dk .zp-box.on{background:#fff; border-color:#fff; color:var(--c-blue)}
 </style>
 
 <nav class="sitenav" id="nav" aria-label="Primary">
@@ -2662,7 +3467,14 @@ span.club{cursor:default}
     <span class="brand" aria-label="Biolyz">__SVG_biolyz__</span>
     <span class="brand-co" data-co="p-horses"><span class="x" aria-hidden="true">&times;</span>Horses</span>
     <a class="np" href="/" data-link>Home</a>
-    <a class="np" href="/product" data-link>Solution</a>
+    <div class="menu" data-menu>
+      <button class="np" type="button" aria-expanded="false" data-menu-btn>Solution <i class="chev"></i></button>
+      <div class="menu-panel">
+        <a href="/product" data-link>Team Solution <span class="k">Clubs</span></a>
+        <a href="/athletes" data-link>Athlete Solution <span class="k">Individuals</span></a>
+        <a href="/partners" data-link>Partner Solution <span class="k">Locations</span></a>
+      </div>
+    </div>
     <div class="menu" data-menu>
       <button class="np" type="button" aria-expanded="false" data-menu-btn>Science <i class="chev"></i></button>
       <div class="menu-panel">
@@ -3286,19 +4098,45 @@ span.club{cursor:default}
 <!-- ======================================================================
      PRODUCT
      ====================================================================== -->
-<div class="page" id="p-product" data-title="Biolyz Solution" hidden>
+<div class="page" id="p-product" data-title="Biolyz Team Solution" hidden>
 
 <section class="hero hero--product inv">
   <video class="hero-bg" src="__VIDEO_scienceproduct__" poster="__IMG_scienceproductposter__" preload="none" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
+      <span class="eyebrow hero-eyebrow">Team Solution</span>
       <h1 class="hero-title">Biolyz combines diagnostic analysis with smart data aggregation
         to support decision making.</h1>
       <div class="btn-row">
         <a class="btn" href="/contact" data-link>Contact us &#8599;&#xFE0E;</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec at-what at-what--team" aria-label="What Biolyz does for teams">
+  <div class="wrap">
+    <span class="eyebrow">What we do</span>
+    <h2 class="at-what-h">Lab-grade insight for your whole squad.</h2>
+    <p class="at-what-p">Biolyz turns a one-minute saliva swab into a clear picture of every player&rsquo;s physiology. Sampled at your training ground, analysed in our own lab and returned to your staff&rsquo;s dashboard with a recommendation for every flag.</p>
+    <ol class="at-what-flow">
+      <li><b>1<small>minute</small></b><span>Per player, no needles, no staff needed</span></li>
+      <li><b>60+<small>biomarkers</small></b><span>From one swab, analysed with LC&ndash;MS</span></li>
+      <li><b>24&ndash;48<small>hours</small></b><span>Results in your dashboard</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec at-procm" aria-label="The Biolyz Solution in five steps">
+  <div class="wrap">
+    <ol class="at-what-flow at-procm-flow">
+      <li><a href="#sol-collect" data-sw-jump="sol-collect"><i>01</i><b>Sampling</b><span>A one-minute saliva swab, taken by the athlete, scanned and shipped to our lab.</span></a></li>
+      <li><a href="#indicators" data-sw-jump="indicators"><i>02</i><b>Biomarkers</b><span>Mass spectrometry reads 60+ biomarkers and groups them into clear indicators.</span></a></li>
+      <li><a href="#integrations" data-sw-jump="integrations"><i>03</i><b>Context</b><span>Load, GPS, heart rate and wellness, next to the biomarkers on one platform.</span></a></li>
+      <li><a href="#sol-personalize" data-sw-jump="sol-personalize"><i>04</i><b>Insights</b><span>Every result read against the athlete&rsquo;s own baseline, from squad to single player.</span></a></li>
+      <li><a href="#recommendations" data-sw-jump="recommendations"><i>05</i><b>Action</b><span>A recommendation for every flag. The decision stays with your staff.</span></a></li>
+    </ol>
   </div>
 </section>
 
@@ -3387,12 +4225,12 @@ markers: 60+
         <button type="button" class="card proc-step" data-step="03" data-side="room" data-img-key="step03">
           <span class="n">03</span><span class="t">Barcode scan</span>
           <span class="d">Scan the tube to bind it to the session record.</span></button>
-        <button type="button" class="card proc-step" data-step="04" data-side="lab" data-img-key="logistics">
+        <button type="button" class="card proc-step" data-step="04" data-side="lab" data-img-key="sollogistics">
           <span class="n">04</span><span class="t">Logistics supported and
           handled by Biolyz</span>
           <span class="d">Consumables out, samples back &mdash; collection and cooling are
             part of the platform.</span></button>
-        <button type="button" class="card proc-step" data-step="05" data-side="lab" data-img-key="lcms">
+        <button type="button" class="card proc-step" data-step="05" data-side="lab" data-img-key="sollcms">
           <span class="n">05</span><span class="t">Proprietary lab process
           based on LC&ndash;MS</span>
           <span class="d">Saliva is ionised and sorted by mass-to-charge ratio into a
@@ -3403,8 +4241,8 @@ markers: 60+
              the full card stack rather than just one cell. Placeholder visuals
              until real photography exists for each step. -->
         <div class="proc-pic" data-pic="room">
-          <img class="proc-pic-img" src="__IMG_logistics__" alt="" hidden><div class="proc-float proc-float--tl"><span class="wsc-float-k">Cold chain</span><span class="wsc-float-row"><b>&minus;18&nbsp;&deg;C</b><em>Pickup booked &#10003;</em></span><span class="wsc-float-sub">Handled by Biolyz</span></div>
-          <img class="proc-pic-img" src="__IMG_lcms__" alt="" hidden><div class="proc-float proc-float--tl proc-float--wide"><span class="wsc-float-row"><span class="wsc-float-k">LC&ndash;MS run</span><em>60+ biomarkers</em></span><svg viewBox="0 0 200 54" aria-hidden="true"><path d="M0 52 H200" stroke="#e3e3e3"/><g stroke="#0013e9" stroke-width="2.4" stroke-linecap="round"><path d="M14 52V40M28 52V22M40 52V44M55 52V12M68 52V36M82 52V28M96 52V46M108 52V6M122 52V30M136 52V42M150 52V18M164 52V38M178 52V26M190 52V44"/></g></svg><span class="wsc-float-sub">Spectral fingerprint</span></div>
+          <img class="proc-pic-img" src="__IMG_sollogistics__" alt="" hidden><div class="proc-float proc-float--tl"><span class="wsc-float-k">Cold chain</span><span class="wsc-float-row"><b>&minus;18&nbsp;&deg;C</b><em>Pickup booked &#10003;</em></span><span class="wsc-float-sub">Handled by Biolyz</span></div>
+          <img class="proc-pic-img" src="__IMG_sollcms__" alt="" hidden><div class="proc-float proc-float--tl proc-float--wide"><span class="wsc-float-row"><span class="wsc-float-k">LC&ndash;MS run</span><em>60+ biomarkers</em></span><svg viewBox="0 0 200 54" aria-hidden="true"><path d="M0 52 H200" stroke="#e3e3e3"/><g stroke="#0013e9" stroke-width="2.4" stroke-linecap="round"><path d="M14 52V40M28 52V22M40 52V44M55 52V12M68 52V36M82 52V28M96 52V46M108 52V6M122 52V30M136 52V42M150 52V18M164 52V38M178 52V26M190 52V44"/></g></svg><span class="wsc-float-sub">Spectral fingerprint</span></div>
           <div class="proc-pic-placeholder">
             <span class="proc-pic-n"></span>
             <span class="proc-pic-t"></span>
@@ -6179,6 +7017,711 @@ markers: 60+
 </div>
 
 <!-- ======================================================================
+     ATHLETE SOLUTION  ·  /athletes. Individual athletes, sampling on site at
+     gyms and pharmacies. Mobile first. The phones are CSS drawings of
+     the Biolyz Athlete App views (sign-in, profile, sample with check-in,
+     scan, results) and of the two player-app views on slide 14 of the
+     Brentford trial review (Sleep, Trigonelline). Prices, cities and partner
+     chains from Nadine, 8 Dec 2026. Stripe payment links: see STRIPE in the
+     athlete script.
+     ====================================================================== -->
+<div class="page" id="p-athletes" data-title="Biolyz Athlete Solution" data-desc="A one-minute saliva sample at your gym or pharmacy, results and recommendations in the app 72 hours later. Now in Cologne, Dortmund, Leverkusen, Hamburg, Munich and London." hidden>
+
+<section class="at-hero">
+  <video class="at-hero-photo" src="__VIDEO_scienceproduct__" poster="__IMG_scienceproductposter__" preload="none" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Athlete Solution</span>
+      <h1>Your biomarkers. Tested where you train.</h1>
+      <div class="btn-row">
+        <button class="btn" type="button" data-at-go="at-pricing">See plans &#8599;&#xFE0E;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec at-what" aria-label="What Biolyz does">
+  <div class="wrap">
+    <span class="eyebrow">What we do</span>
+    <h2 class="at-what-h">Lab-grade insight from a single swab.</h2>
+    <p class="at-what-p">Biolyz turns a one-minute saliva sample into a clear picture of your physiology. Collected at partner gyms and pharmacies, analysed in our own lab and returned to your app with personalised recommendations.</p>
+    <ol class="at-what-flow">
+      <li><b>1<small>swab</small></b><span>60 seconds, no needles</span></li>
+      <li><b>25<small>biomarkers</small></b><span>Analysed with LC&ndash;MS in our lab</span></li>
+      <li><b>72<small>hours</small></b><span>Results and recommendations in the app</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec at-procm" aria-label="The Athlete Solution in five steps">
+  <div class="wrap">
+    <ol class="at-what-flow at-procm-flow">
+      <li><a href="#at-how" data-sw-jump="at-how"><i>01</i><b>Onboarding</b><span>Create your account, add your profile and connect your wearables.</span></a></li>
+      <li><a href="#at-sample" data-sw-jump="at-sample"><i>02</i><b>Sampling</b><span>A one-minute saliva swab at any gym or pharmacy in your city, scanned on site.</span></a></li>
+      <li><a href="#at-app" data-sw-jump="at-app"><i>03</i><b>Biomarkers</b><span>Our lab reads your biomarkers and groups them into clear indicators.</span></a></li>
+      <li><a href="#at-app" data-sw-jump="at-app"><i>04</i><b>Insights</b><span>Results in 72 hours, read against the population first, then against your own baseline.</span></a></li>
+      <li><a href="#at-action" data-sw-jump="at-action"><i>05</i><b>Action</b><span>A recommendation for every flag, right in the app.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec at-proc" aria-label="The Athlete Solution in five steps">
+  <div class="wrap">
+    <div class="at-proc-g">
+      <div>
+        <div class="hd">
+          <span class="eyebrow">The Process</span>
+          <h2 class="h2">From swab to action, in five steps.</h2>
+        </div>
+      </div>
+    </div>
+    <div class="sol-map at-sol">
+      <div class="sol-grid">
+        <svg class="sol-wires" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M184 155.0 C200.0 155.0 200.0 125.0 216 125.0"/><circle cx="216" cy="125.0" r="3"/><path d="M384 125.0 C400.0 125.0 400.0 140.0 416 140.0"/><circle cx="416" cy="140.0" r="3"/><path d="M584 140.0 C600.0 140.0 600.0 175.0 616 175.0"/><circle cx="616" cy="175.0" r="3"/><path d="M784 175.0 C800.0 175.0 800.0 165.0 816 165.0"/><circle cx="816" cy="165.0" r="3"/></svg>
+        <a class="sol-col" href="#at-how" data-sw-jump="at-how" aria-label="Go to Onboarding">
+          <div class="sol-stage"><div class="sol-win" style="top:70px">
+              <div class="sw-bar"><i></i><i></i><i></i></div>
+              <div class="sw-line sw-line--w"></div>
+              <ul class="sw-list"><li><span>Account</span><b>&#10003;</b></li><li><span>Profile</span><b>&#10003;</b></li></ul>
+              <div class="sw-cta">Connect wearables</div>
+          </div></div>
+          <div class="sol-text"><h3><span class="n">01</span>Onboarding</h3><p>Create your account, add your profile and connect your wearables.</p></div>
+        </a>
+        <a class="sol-col" href="#at-sample" data-sw-jump="at-sample" aria-label="Go to Sampling">
+          <div class="sol-stage"><div class="sol-win" style="top:40px">
+              <div class="sw-bar"><i></i><i></i><i></i></div>
+              <ul class="sw-list"><li><span>60s saliva swab</span><b>&#10003;</b></li><li><span>Barcode scan</span><b>&#10003;</b></li></ul>
+              <div class="sw-cta">At your gym</div>
+          </div></div>
+          <div class="sol-text"><h3><span class="n">02</span>Sampling</h3><p>A one-minute saliva swab at any gym or pharmacy in your city, scanned on site.</p></div>
+        </a>
+        <a class="sol-col" href="#at-app" data-sw-jump="at-app" aria-label="Go to Biomarkers">
+          <div class="sol-stage"><div class="sol-win" style="top:55px">
+              <div class="sw-line sw-line--w"></div>
+              <pre class="sw-code">sample:  BLZ-04817
+method:  LC-MS/MS
+markers: 25 core
+&#8594; indicators: 6</pre>
+              <div class="sw-rows"><i></i><i></i><i></i></div>
+          </div></div>
+          <div class="sol-text"><h3><span class="n">03</span>Biomarkers</h3><p>Our lab reads your biomarkers and groups them into clear indicators.</p></div>
+        </a>
+        <a class="sol-col" href="#at-app" data-sw-jump="at-app" aria-label="Go to Insights">
+          <div class="sol-stage"><div class="sol-win" style="top:90px">
+              <div class="sw-top"><div class="sw-line"></div><span class="sw-tag">&#9632; 72 h</span></div>
+              <ul class="sw-menu"><li>Your results</li><li class="is-on">Indicators</li><li>Biomarkers</li><li>History</li></ul>
+              <div class="sw-dots"><i></i><i class="is-on"></i><i></i></div>
+          </div></div>
+          <div class="sol-text"><h3><span class="n">04</span>Insights</h3><p>Results in 72 hours, read against the population first, then against your own baseline.</p></div>
+        </a>
+        <a class="sol-col" href="#at-action" data-sw-jump="at-action" aria-label="Go to Action">
+          <div class="sol-stage"><div class="sol-win" style="top:80px">
+              <div class="sw-bar"><i></i><i></i><i></i></div>
+              <div class="sw-row"><span>Flag raised</span><em>Sleep</em></div>
+              <div class="sw-row is-on"><span>Recommendation</span><em>Now</em></div>
+              <div class="sw-row sw-row--caps"><span>Test again</span><em>Fri</em></div>
+          </div></div>
+          <div class="sol-text"><h3><span class="n">05</span>Action</h3><p>A recommendation for every flag, right in the app.</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band-grey" id="at-how">
+  <div class="steplabel"><div class="wrap"><span class="steplabel-tag"><span class="n">01</span>Onboarding</span></div></div>
+  <div class="wrap">
+    <div class="at-steps">
+
+      <div class="at-step">
+        <div>
+          <h3 class="at-h">Sign up, connect, go.</h3>
+          <p>Create your account, add your profile and connect your wearables. Your biomarkers appear alongside your own context data.</p>
+          <p class="at-try">Tap through the app yourself &rarr;</p>
+        </div>
+        <div class="at-ph at-ph--flow">
+          <div class="iph" data-at-flow><div class="iph-s">
+            <div class="zp-flow">
+
+              <div class="zp-scr dk" aria-label="Welcome">
+                <div class="zp-hero"></div>
+                <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+                <div class="zp">
+                  <span class="zp-logo">__SVG_biolyz__</span>
+                  <div class="zp-big">See inside.<br>Stay ahead.</div>
+                  <div style="color:rgba(255,255,255,.7)">Your biomarkers from one saliva swab, at your gym.</div>
+                  <button type="button" class="zp-btn" data-go="1">Create account</button>
+                  <button type="button" class="zp-btn zp-btn--glass" data-go="1">Log in</button>
+                </div>
+              </div>
+
+              <div class="zp-scr dk" aria-label="Create account">
+                <div class="zp-hero"></div>
+                <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+                <div class="zp">
+                  <button type="button" class="zp-back zp-x" data-go="0">Back</button>
+                  <div class="zp-t" style="margin-top:auto">Create your account</div>
+                  <div class="zp-in" data-type="lena@email.com">Email</div>
+                  <div class="zp-in" data-type="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;">Password</div>
+                  <label class="zp-chk"><span class="zp-box on"></span>I agree to the terms and the privacy policy</label>
+                  <button type="button" class="zp-btn" data-go="2">Create account</button>
+                </div>
+              </div>
+
+              <div class="zp-scr" aria-label="About you">
+                <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+                <div class="zp">
+                  <div class="zp-prog"><i class="on"></i><i></i><i></i><i></i></div>
+                  <div class="zp-t">About you<small>Used to read your results correctly.</small></div>
+                  <div class="zp-c">
+                    <div class="zp-li"><span>Age</span><b>29</b></div>
+                    <div class="zp-li"><span>Weight</span><b>64 kg</b></div>
+                  </div>
+                  <span class="zp-k">Sex</span>
+                  <div class="zp-pills" data-one><button type="button" class="on">Female</button><button type="button">Male</button><button type="button">Other</button></div>
+                  <span class="zp-k">Main sport</span>
+                  <div class="zp-pills" data-one><button type="button" class="on">Running</button><button type="button">Cycling</button><button type="button">Football</button><button type="button">HYROX</button><button type="button">Gym</button></div>
+                  <span class="zp-sp"></span>
+                  <button type="button" class="zp-btn" data-go="3">Continue</button>
+                </div>
+              </div>
+
+              <div class="zp-scr" aria-label="Where do you train?">
+                <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+                <div class="zp">
+                  <div class="zp-prog"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                  <div class="zp-t">Where do you train?<small>We show you the sampling spots near you.</small></div>
+                  <span class="zp-k">City</span>
+                  <div class="zp-pills" data-one data-at-city><button type="button" class="on">Cologne</button><button type="button">Dortmund</button><button type="button">Leverkusen</button><button type="button">Hamburg</button><button type="button">Munich</button><button type="button">London</button></div>
+                  <span class="zp-k">Postcode</span>
+                  <input class="zp-in zp-pcin" type="text" inputmode="text" maxlength="8" placeholder="e.g. 50667" aria-label="Postcode" data-at-pcin>
+                  <span class="zp-k" style="margin-top:.2rem">More cities are coming soon.</span>
+                  <span class="zp-sp"></span>
+                  <button type="button" class="zp-btn" data-go="4">Continue</button>
+                </div>
+              </div>
+
+              <div class="zp-scr" aria-label="Connect your wearables">
+                <div class="zp-consent" data-at-consent hidden>
+                  <div class="zp-auth">
+                    <div class="zp-auth-top"><button type="button" class="zp-x" data-consent-no>Cancel</button><span data-consent-host>whoop.com</span></div>
+                    <div class="zp-auth-logo" data-consent-logo></div>
+                    <b class="zp-auth-t">Biolyz would like to access your <span data-consent-name>WHOOP</span> account</b>
+                    <span class="zp-auth-k">Biolyz will be able to read:</span>
+                    <ul class="zp-auth-l" data-consent-list></ul>
+                    <span class="zp-auth-s">Your data is transferred to Biolyz and shown next to your biomarkers. You can revoke access at any time.</span>
+                    <span class="zp-sp"></span>
+                    <button type="button" class="zp-auth-btn" data-consent-yes>Allow</button>
+                    <button type="button" class="zp-auth-btn zp-auth-btn--2" data-consent-no>Deny</button>
+                  </div>
+                </div>
+                <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+                <div class="zp">
+                  <div class="zp-prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                  <div class="zp-t">Connect your wearables<small>Tap to connect. You can change this later.</small></div>
+                  <div class="zp-c">
+                    <button type="button" class="zp-li zp-tg"><span>Garmin</span><span class="zp-tog"></span></button>
+                    <button type="button" class="zp-li zp-tg"><span>WHOOP</span><span class="zp-tog"></span></button>
+                    <button type="button" class="zp-li zp-tg"><span>Oura</span><span class="zp-tog"></span></button>
+                    <button type="button" class="zp-li zp-tg"><span>Wahoo</span><span class="zp-tog"></span></button>
+                    <button type="button" class="zp-li zp-tg"><span>TrainingPeaks</span><span class="zp-tog"></span></button>
+                  </div>
+                  <span class="zp-sp"></span>
+                  <button type="button" class="zp-btn" data-go="5">Continue</button>
+                  <button type="button" class="zp-btn zp-btn--ghost" data-go="5">Skip for now</button>
+                </div>
+              </div>
+
+              <div class="zp-scr" aria-label="Your first sample">
+                <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+                <div class="zp">
+                  <div class="zp-prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                  <div class="zp-t">Book your first sample<small>Gyms and pharmacies near you.</small></div>
+                  <div class="zp-c">
+                    <button type="button" class="zp-li zp-pick"><span><b>Gym</b><br><span data-at-cityname>Cologne</span></span><span class="zp-box"></span></button>
+                    <button type="button" class="zp-li zp-pick"><span><b>Pharmacy</b><br><span data-at-cityname>Cologne</span></span><span class="zp-box"></span></button>
+                  </div>
+                  <span class="zp-sp"></span>
+                  <button type="button" class="zp-btn" data-go="6">Done</button>
+                </div>
+              </div>
+
+              <div class="zp-scr" aria-label="All set">
+                <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+                <div class="zp" style="align-items:center;justify-content:center;text-align:center">
+                  <span class="zp-done">&#10003;</span>
+                  <div class="zp-t">You&rsquo;re all set, Lena</div>
+                  <div style="color:var(--text-2)">Take your sample on site. Results in 72 hours.</div>
+                  <button type="button" class="zp-btn zp-btn--ghost" data-go="0" style="margin-top:1rem;width:100%">Start again</button>
+                </div>
+              </div>
+
+            </div>
+          </div></div>
+          <div class="at-floats" data-at-floats aria-hidden="true">
+            <span class="at-fl" data-w="Garmin" style="--x:-12.5rem;--y:4rem;--d:0s"><i class="lg">__SVG_garmin__</i></span>
+            <span class="at-fl" data-w="WHOOP" style="--x:8.6rem;--y:7rem;--d:.6s"><i class="lg">__SVG_whoop__</i></span>
+            <span class="at-fl" data-w="Oura" style="--x:-13.5rem;--y:15rem;--d:1.1s"><b>&#9711;URA</b></span>
+            <span class="at-fl" data-w="Wahoo" style="--x:9.2rem;--y:18rem;--d:.3s"><b>wahoo</b></span>
+            <span class="at-fl" data-w="TrainingPeaks" style="--x:-11rem;--y:25rem;--d:.9s"><i class="lg">__SVG_trainingpeaks__</i></span>
+          </div>
+          <div class="at-flow-dots" data-at-flow-dots aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="at-sample">
+  <div class="steplabel"><div class="wrap"><span class="steplabel-tag"><span class="n">02</span>Sampling</span></div></div>
+  <div class="wrap">
+    <div class="hd">
+      <h2 class="h2">One swab. Sixty seconds.</h2>
+      <p class="lead">Swab for a minute, scan the tube, done. Meanwhile, the app checks in on how you feel.</p>
+    </div>
+    <div class="at-shots">
+      <figure class="at-shot-ph"><div class="at-shot-phbox"><div class="iph" role="img" aria-label="App: one-minute timer with a wellness check-in"><div class="iph-s">
+            <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+            <div class="zp">
+              <div class="zp-c zp-ok"><span class="zp-ring" data-at-timer>0:60</span><span>Keep the cotton in your mouth</span></div>
+              <div class="zp-t">How are you today?</div>
+              <div class="zp-c">
+                <div>Soreness</div><div class="zp-scale"><i>1</i><i>2</i><i>3</i><i class="on">4</i><i>5</i><i>6</i><i>7</i></div>
+                <div style="margin-top:.4rem">Fatigue</div><div class="zp-scale"><i>1</i><i>2</i><i class="on">3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
+                <div style="margin-top:.4rem">Stress</div><div class="zp-scale"><i>1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
+                <div style="margin-top:.4rem">Sleep quality</div><div class="zp-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i class="on">5</i><i>6</i><i>7</i></div>
+              </div>
+              <img class="zp-snap" src="__IMG_athswab__" alt="An athlete taking a Biolyz saliva swab in the gym" style="object-position:50% 28%">
+              <span class="zp-sp"></span>
+              <span class="zp-btn zp-btn--off">Send</span>
+              <span class="zp-btn zp-btn--ghost">Skip</span>
+            </div>
+          </div></div></div><figcaption><span>01</span><b>60s saliva sample</b>One minute at a sampling spot near you: swab, scan, and a quick check-in on how you feel.</figcaption></figure>
+      <figure class="at-shot-ph"><div class="at-shot-phbox"><div class="iph" role="img" aria-label="App: scan the sample tube"><div class="iph-s">
+            <div class="iph-sb"><span>09:42</span><i>&#9679;&#9679;&#9679;</i></div>
+            <div class="zp">
+              <div class="zp-t">Scan your sample</div>
+              <div class="zp-cam"><img src="__IMG_athcam__" alt=""><i class="zp-scanline"></i></div>
+              <div class="zp-c zp-ok"><b>&#10003;</b><span><b style="all:unset;font-weight:600">Sample scanned</b><br>Results in 72 hours.</span></div>
+            </div>
+          </div></div></div><figcaption><span>02</span><b>Barcode scan</b>Scan the tube on site to link it to your account.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec band-grey" id="at-points">
+  <div class="wrap">
+    <div class="at-find">
+      <div>
+        <span class="eyebrow">Sampling points</span>
+        <h2 class="h2" style="margin:var(--sp-sm) 0">Swab where you sweat.</h2>
+        <p class="copy">One city at a time. Enter your postcode to find your nearest sampling spot.</p>
+        <form class="at-pc" data-at-pc novalidate>
+          <label class="sr-only" for="at-pc-in">Postcode</label>
+          <input id="at-pc-in" inputmode="text" autocomplete="postal-code" placeholder="Postcode, e.g. 50667">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <button class="btn btn--ghost at-loc" type="button" data-at-loc>&#10148;&#xFE0E; Use my location</button>
+        <p class="at-pc-out" data-at-pc-out aria-live="polite"></p>
+        <p class="at-partners">Sample at the gyms and pharmacies you already use.</p>
+      </div>
+      <div class="at-map">
+        <div class="at-cityt" role="tablist" aria-label="Cities" data-at-cities></div>
+        <div class="at-mapbox" data-at-map>
+          <div class="at-map-off" data-at-map-off>
+            <svg class="at-map-ph" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="560" height="400" fill="#eef1ff"/>
+              <g fill="#e2e7ff"><rect x="40" y="150" width="110" height="70" rx="10"/><rect x="400" y="260" width="120" height="90" rx="10"/><rect x="260" y="20" width="90" height="60" rx="10"/></g>
+              <path d="M-10 300 C120 260 200 330 300 240 S460 170 580 210" fill="none" stroke="#c9d1ff" stroke-width="26"/>
+              <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M0 60 L560 120" stroke-width="10"/><path d="M0 180 L560 170" stroke-width="7"/><path d="M80 0 L140 400" stroke-width="9"/><path d="M230 0 L210 400" stroke-width="6"/><path d="M360 0 L410 400" stroke-width="9"/><path d="M490 0 L450 400" stroke-width="6"/><path d="M0 360 L560 300" stroke-width="7"/><path d="M0 110 C150 140 260 90 560 60" stroke-width="5"/></g>
+              <g transform="translate(120 90)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(250 70)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(330 150)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(190 200)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(420 110)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(470 230)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(90 260)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(300 280)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(380 330)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g><g transform="translate(160 330)"><circle r="9" fill="#0013e9" opacity=".18"/><circle r="5" fill="#0013e9" stroke="#fff" stroke-width="2"/></g>
+              <g transform="translate(250 175)"><circle r="18" fill="#0013e9" opacity=".2"/><circle r="9" fill="#0013e9" stroke="#fff" stroke-width="3"/></g>
+              <g transform="translate(270 128)"><rect width="150" height="38" rx="10" fill="#fff" stroke="#e6e6e6"/><text x="12" y="16" font-size="10" fill="#646464">Nearest sampling spot</text><text x="12" y="30" font-size="12" fill="#181818">Gym &middot; 0.4 km</text></g>
+            </svg>
+            <span class="at-map-tag">Illustration</span>
+            <button class="btn at-map-btn" type="button" data-at-map-load>Show the map</button>
+          </div>
+        </div>
+        <ol class="at-near" data-at-near aria-live="polite"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="at-indicators">
+  <div class="steplabel"><div class="wrap"><span class="steplabel-tag"><span class="n">03</span>Biomarkers</span></div></div>
+  <div class="wrap">
+    <div class="at-step at-step--top">
+      <div>
+        <h2 class="h2">From single biomarkers to clear indicators.</h2>
+        <p class="lead">Six indicators, each built from the biomarkers behind it. Tap one in the app to zoom in.</p>
+      </div>
+      <div class="at-ph at-ph--zoom">
+        <div class="iph"><div class="iph-s">
+          <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+          <div class="zp">
+            <div class="zp-t">Indicators<small>Against your own range &middot; last 4 weeks</small></div>
+            <div class="zp-c zp-ixl" data-at-ixl></div>
+            <span class="zp-sp"></span>
+          </div>
+          <div class="zp-bar"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+        </div></div>
+        <div class="at-zoom" data-at-zoom role="dialog" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band-grey" id="at-app">
+  <div class="steplabel sl-d"><div class="wrap"><span class="steplabel-tag"><span class="n">04</span>Insights</span></div></div>
+  <div class="steplabel sl-m"><div class="wrap"><span class="steplabel-tag"><span class="n">03</span>Insights</span></div></div>
+  <div class="wrap">
+    <div class="hd">
+      <h2 class="h2">Your data, in your pocket.</h2>
+      <p class="lead">Smarter insights. Better decisions.</p>
+    </div>
+    <div class="at-pops at-popin">
+      <div class="at-zc at-pop1"><span class="zp-k">Sleep indicator</span><div class="at-big">67 <small>&darr; from 75</small></div><span class="at-tag r">Below your range</span></div>
+      <div class="at-zc at-pop2 at-dash"><span class="wsc-float-row"><span class="wsc-float-k">Cortisol &middot; last 2 weeks</span><em>ng/mL</em></span><svg class="cx" viewBox="0 0 320 150" role="img" aria-label="Cortisol over two weeks against the personal range; four readings above it"><rect x="30" y="98.0" width="282" height="30.0" fill="#0013e9" opacity=".07"/><line x1="30" x2="312" y1="128.0" y2="128.0" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="94.7" y2="94.7" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="61.3" y2="61.3" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="28.0" y2="28.0" stroke="#e6e6e6" stroke-width=".6"/><text x="25" y="131.0" font-size="8" fill="#8a8a8a" text-anchor="end">0</text><text x="25" y="81.0" font-size="8" fill="#8a8a8a" text-anchor="end">30</text><text x="25" y="31.0" font-size="8" fill="#8a8a8a" text-anchor="end">60</text><line x1="30" x2="312" y1="98.0" y2="98.0" stroke="#0013e9" stroke-width=".7" stroke-dasharray="3 3" opacity=".55"/><polyline points="30.0,114.7 90.0,41.3 112.2,16.3 156.6,39.7 181.0,125.5 245.4,118.0 267.6,123.0 312.0,13.0" fill="none" stroke="#181818" stroke-width="1.1" stroke-linejoin="round"/><circle cx="30.0" cy="114.7" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="90.0" cy="41.3" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="90.0" y="34.3" font-size="8.5" fill="#d92d20" text-anchor="middle">52</text><circle cx="112.2" cy="16.3" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="112.2" y="9.3" font-size="8.5" fill="#d92d20" text-anchor="middle">67</text><circle cx="156.6" cy="39.7" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="156.6" y="32.7" font-size="8.5" fill="#d92d20" text-anchor="middle">53</text><circle cx="181.0" cy="125.5" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="245.4" cy="118.0" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="267.6" cy="123.0" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="312.0" cy="13.0" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="312.0" y="6.0" font-size="8.5" fill="#d92d20" text-anchor="middle">69</text><text x="30" y="144" font-size="8" fill="#8a8a8a" text-anchor="start">25 Nov</text><text x="171" y="144" font-size="8" fill="#8a8a8a" text-anchor="middle">1 Dec</text><text x="312" y="144" font-size="8" fill="#8a8a8a" text-anchor="end">8 Dec</text></svg><span class="wsc-float-row"><span class="wsc-float-sub">14 days &middot; 8 samples &middot; personal range 0&ndash;18</span><span class="cx-out">4 outside</span></span></div>
+      <div class="at-zc at-pop3"><span class="zp-k">Hormonal status</span><div class="at-zv"><span>Cortisol</span><b class="r">+21%</b></div><div class="at-zv"><span>Testosterone</span><b>&minus;8%</b></div><div class="at-zv"><span>T:C ratio</span><b class="r">&minus;26%</b></div></div>
+      <div class="at-zc at-pop4"><span class="zp-k">Trigonelline</span><div class="at-big">1.6 <small>&micro;g/mL</small></div><span class="at-tag">In your range</span></div>
+    </div>
+    <div class="at-feats" data-at-ins>
+      <div class="at-feat at-popin">
+        <div class="at-feat-ph"><span class="at-dots" aria-hidden="true"></span><div class="iph"><div class="iph-s">
+          <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+          <div class="zp">
+            <span class="zp-logo">__SVG_biolyz__</span>
+            <div class="zp-t">Your results<small>Sample from Tue, 08:12 &middot; Core panel</small></div>
+            <div class="zp-c">
+              <div class="zp-li"><span><i class="zp-dot"></i>Inflammation</span><b>In range</b></div>
+              <div class="zp-li"><span><i class="zp-dot"></i>Metabolic stress</span><b>In range</b></div>
+              <div class="zp-li"><span><i class="zp-dot a"></i>Hormonal status</span><b>Watch</b></div>
+              <div class="zp-li"><span><i class="zp-dot"></i>Psychological stress</span><b>In range</b></div>
+              <div class="zp-li"><span><i class="zp-dot r"></i>Sleep</span><b>Low</b></div>
+              <div class="zp-li"><span><i class="zp-dot"></i>Hydration</span><b>In range</b></div>
+            </div>
+            <span class="zp-sp"></span>
+          </div>
+          <div class="zp-bar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </div></div>
+          <div class="at-zc at-zc--tr"><span class="zp-k">Sleep</span><div class="at-big">67 <small>&darr; from 75</small></div><span class="at-tag r">Below your range</span></div>
+          <div class="at-zc at-zc--bl"><span class="zp-k">Hormonal status</span><div class="at-zv"><span>Cortisol</span><b class="r">+21%</b></div><div class="at-zv"><span>Testosterone</span><b>&minus;8%</b></div><div class="at-zv"><span>T:C ratio</span><b class="r">&minus;26%</b></div></div>
+        </div>
+        <div class="at-feat-t"><h3>Every indicator, at a glance.</h3><p>Six indicators from one swab, each read against your own range. Flags show you where to look first.</p></div>
+      </div>
+      <div class="at-feat at-popin at-feat--r">
+        <div class="at-feat-ph"><span class="at-dots" aria-hidden="true"></span><div class="iph"><div class="iph-s">
+          <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+          <div class="zp">
+            <div class="zp-back">Trigonelline</div>
+            <div class="zp-c">
+              <div class="zp-fig"><span><span class="zp-k">Now</span><b>1.6</b></span><span class="zp-prev"><span class="zp-k">Previous</span><b>1.4</b></span><span class="zp-prev"><span class="zp-k">Change</span><b>+0.2</b></span></div>
+              <svg class="zp-chart" viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="22" width="176" height="56" fill="#e8eaff"/><g font-size="7" fill="#a0a0a0"><text x="6" y="12">1.6</text><text x="6" y="48">1.4</text><text x="6" y="84">1.2</text><text x="20" y="106">27 Sep</text><text x="168" y="106">15 Nov</text></g><path d="M22 52 C40 -4 62 0 80 50 S112 110 132 92 S170 0 196 20" fill="none" stroke="#0013e9" stroke-width="2"/><g fill="#0013e9"><circle cx="22" cy="52" r="2.6"/><circle cx="52" cy="18" r="2.6"/><circle cx="80" cy="50" r="2.6"/><circle cx="108" cy="92" r="2.6"/><circle cx="140" cy="86" r="2.6"/><circle cx="176" cy="40" r="2.6"/><circle cx="196" cy="20" r="2.6"/></g></svg>
+            </div>
+            <div class="zp-c">
+              <b style="font-weight:600">Results</b>
+              <div class="zp-li"><span>15 Nov 2026</span><b>1.6 &micro;g/mL</b></div>
+              <div class="zp-li"><span>8 Nov 2026</span><b>1.4 &micro;g/mL</b></div>
+              <div class="zp-li"><span>1 Nov 2026</span><b>1.1 &micro;g/mL</b></div>
+            </div>
+          </div>
+        </div></div>
+          <div class="at-zc at-zc--tr"><span class="zp-k">Trigonelline &middot; last 8 weeks</span><svg class="mk-chart" viewBox="0 0 200 70" aria-hidden="true"><rect x="4" y="22" width="192" height="26" fill="#f3f4f6"/><polyline points="8,40 34,30 60,36 86,48 112,44 138,34 164,30 190,26" fill="none" stroke="#181818" stroke-width="1.6"/><rect x="4.5" y="36.5" width="7" height="7" fill="#a0a0a0"/><rect x="30.5" y="26.5" width="7" height="7" fill="#a0a0a0"/><rect x="56.5" y="32.5" width="7" height="7" fill="#a0a0a0"/><rect x="82.5" y="44.5" width="7" height="7" fill="#a0a0a0"/><rect x="108.5" y="40.5" width="7" height="7" fill="#a0a0a0"/><rect x="134.5" y="30.5" width="7" height="7" fill="#a0a0a0"/><rect x="160.5" y="26.5" width="7" height="7" fill="#a0a0a0"/><rect x="186.5" y="22.5" width="7" height="7" fill="#a0a0a0"/></svg></div>
+          <div class="at-zc at-zc--bl"><span class="zp-k">Latest</span><div class="at-big">1.6 <small>&micro;g/mL</small></div><span class="at-tag">+0.2 vs. last sample</span></div>
+        </div>
+        <div class="at-feat-t"><h3>Every biomarker, over time.</h3><p>See each value, sample by sample, and how load, stress and recovery move it. Grounded in objective data.</p></div>
+      </div>
+      <div class="at-feat at-popin">
+        <div class="at-feat-ph"><span class="at-dots" aria-hidden="true"></span><div class="iph" role="img" aria-label="App: Sleep indicator over time"><div class="iph-s">
+          <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+          <div class="zp">
+            <div class="zp-back">Sleep</div>
+            <div class="zp-c">
+              <div class="zp-fig"><span><span class="zp-k">Now</span><b>67</b></span><span class="zp-prev"><span class="zp-k">Previous</span><b>75</b></span></div>
+              <svg class="zp-chart" viewBox="0 0 200 110" aria-hidden="true">
+                <rect x="20" y="6" width="176" height="30" fill="#e7f6ec"/><rect x="20" y="36" width="176" height="34" fill="#fff6e5"/><rect x="20" y="70" width="176" height="30" fill="#fdecea"/>
+                <g font-size="7" fill="#a0a0a0"><text x="2" y="9">100</text><text x="6" y="38">60</text><text x="6" y="72">20</text><text x="10" y="102">0</text><text x="20" y="109">27 Sep</text></g>
+                <path d="M24 40 C50 58 70 66 100 62 S150 46 196 30" fill="none" stroke="#0013e9" stroke-width="2"/>
+                <g fill="#0013e9"><circle cx="45" cy="54" r="2.6"/><circle cx="75" cy="64" r="2.6"/><circle cx="110" cy="60" r="2.6"/><circle cx="150" cy="46" r="2.6"/></g>
+              </svg>
+            </div>
+            <div class="zp-c">
+              <b style="font-weight:600">Biomarkers</b>
+              <div class="zp-li"><span>Cortisol Morning</span><span>&rsaquo;</span></div>
+              <div class="zp-li"><span>Cortisone Morning</span><span>&rsaquo;</span></div>
+              <div class="zp-li"><span>Melatonin</span><span>&rsaquo;</span></div>
+            </div>
+          </div>
+        </div></div>
+          <div class="at-zc at-zc--tr"><span class="zp-k">Melatonin &middot; this morning</span><div class="at-big">&minus;24%</div><svg class="mk-chart" viewBox="0 0 200 70" aria-hidden="true"><rect x="4" y="22" width="192" height="26" fill="#f3f4f6"/><polyline points="8,36 34,32 60,38 86,34 112,36 138,31 164,35 190,62" fill="none" stroke="#181818" stroke-width="1.6"/><rect x="4.5" y="32.5" width="7" height="7" fill="#a0a0a0"/><rect x="30.5" y="28.5" width="7" height="7" fill="#a0a0a0"/><rect x="56.5" y="34.5" width="7" height="7" fill="#a0a0a0"/><rect x="82.5" y="30.5" width="7" height="7" fill="#a0a0a0"/><rect x="108.5" y="32.5" width="7" height="7" fill="#a0a0a0"/><rect x="134.5" y="27.5" width="7" height="7" fill="#a0a0a0"/><rect x="160.5" y="31.5" width="7" height="7" fill="#a0a0a0"/><rect x="186.5" y="58.5" width="7" height="7" fill="#d92d20"/></svg></div>
+          <div class="at-zc at-zc--bl at-zc--blue"><span class="zp-k">Recommendation</span><b>Keep screens off for the last hour before bed this week.</b></div>
+        </div>
+        <div class="at-feat-t"><h3>Know what to change.</h3><p>When a marker leaves your range, the app explains what it means and what to do next, before it costs you a session.</p></div>
+      </div>
+    </div>
+    <div class="at-ins-nav">
+      <button type="button" class="btn btn--ghost" data-ins-prev>&larr; Back</button>
+      <span class="at-ins-dots" data-ins-dots><i class="on"></i><i></i><i></i></span>
+      <button type="button" class="btn" data-ins-next>Next &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="at-baseline">
+  <div class="wrap">
+    <div class="at-feat at-feat--r at-popin">
+      <div class="at-feat-ph">
+        <div class="at-bcard">
+          <div class="at-el-top"><b>Cortisol &middot; Morning</b><span class="at-el-seg"><i>Population</i><i class="on">Personal</i></span></div>
+          <div class="at-el-fig"><span><small>Today</small><em style="font-style:normal;color:#d92d20;font-size:inherit">14.2</em> <em>nmol/L</em></span><span><small>Your usual</small>10.9</span></div>
+          <svg class="mk-chart" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M24.0 21.0 L39.6 23.0 L55.2 25.0 L70.8 27.0 L86.4 29.0 L102.0 31.0 L117.6 33.0 L133.2 35.0 L148.8 37.0 L164.4 39.0 L180.0 41.0 L195.6 43.0 L195.6 67.0 L180.0 69.0 L164.4 71.0 L148.8 73.0 L133.2 75.0 L117.6 77.0 L102.0 79.0 L86.4 81.0 L70.8 83.0 L55.2 85.0 L39.6 87.0 L24.0 89.0 Z" fill="#e8eaff"/><polyline points="24.0,58 39.6,50 55.2,62 70.8,54 86.4,47 102.0,60 117.6,52 133.2,56 148.8,49 164.4,57 180.0,53 195.6,80" fill="none" stroke="#181818" stroke-width="1.5"/><rect x="21.0" y="55.0" width="6" height="6" fill="#a0a0a0"/><rect x="36.6" y="47.0" width="6" height="6" fill="#a0a0a0"/><rect x="52.2" y="59.0" width="6" height="6" fill="#a0a0a0"/><rect x="67.8" y="51.0" width="6" height="6" fill="#a0a0a0"/><rect x="83.4" y="44.0" width="6" height="6" fill="#a0a0a0"/><rect x="99.0" y="57.0" width="6" height="6" fill="#a0a0a0"/><rect x="114.6" y="49.0" width="6" height="6" fill="#a0a0a0"/><rect x="130.2" y="53.0" width="6" height="6" fill="#a0a0a0"/><rect x="145.8" y="46.0" width="6" height="6" fill="#a0a0a0"/><rect x="161.4" y="54.0" width="6" height="6" fill="#a0a0a0"/><rect x="177.0" y="50.0" width="6" height="6" fill="#a0a0a0"/><rect x="192.6" y="77.0" width="6" height="6" fill="#d92d20"/><g font-size="7" fill="#a0a0a0"><text x="24" y="106">Week 1</text><text x="172" y="106">Week 12</text></g></svg>
+          <div class="mk-legend"><span><i style="background:#181818"></i>Your values</span><span><i style="background:#e8eaff"></i>Reference range</span><span><i style="background:#d92d20"></i>Outside your range</span></div>
+        </div>
+        <div class="at-zc at-zc--tr"><span class="zp-k">Week 1 &middot; compared with everyone</span><div class="at-big" style="font-size:1.3rem">Looks normal</div><span class="at-tag">Population range</span></div>
+        <div class="at-zc at-zc--bl"><span class="zp-k">Week 12 &middot; compared with you</span><div class="at-big" style="font-size:1.3rem;color:#d92d20">Unusual for you</div><span class="at-tag r">Outside your range</span></div>
+      </div>
+      <div class="at-feat-t">
+        <span class="eyebrow">Baselining</span>
+        <h2 class="h2" style="margin:var(--sp-sm) 0 var(--sp-md)">From everyone&rsquo;s normal to yours.</h2>
+        <ol class="at-bpts">
+          <li><b>First samples</b>Benchmarked against a reference population.</li>
+          <li><b>Ongoing testing</b>Each sample is compared with your own history.</li>
+          <li><b>Over time</b>Precise enough to flag what&rsquo;s unusual for you. The more you test, the sharper it gets.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band-grey" id="at-action">
+  <div class="steplabel sl-d"><div class="wrap"><span class="steplabel-tag"><span class="n">05</span>Action</span></div></div>
+  <div class="steplabel sl-m"><div class="wrap"><span class="steplabel-tag"><span class="n">04</span>Action</span></div></div>
+  <div class="wrap">
+    <div class="at-step at-step--top">
+      <div>
+        <h2 class="h2">The right action, at the right time.</h2>
+        <h3 class="at-h at-h--sm">Results and recommendations in 72 hours.</h3>
+      </div>
+      <div class="at-ph at-popin">
+        <div class="iph" role="img" aria-label="App: notification that your results are ready"><div class="iph-s">
+            <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+            <div class="zp">
+              <div class="zp-c zp-ok"><b style="background:var(--c-blue)">B</b><span><b style="all:unset;font-weight:600">Biolyz</b><br>Your results are ready. 1 indicator to watch.</span></div>
+              <div class="zp-t">Hello, Lena<small>Last sample: Tue &middot; Next: Fri at your gym</small></div>
+              <div class="zp-c">
+                <span class="zp-k">Indicators in range</span>
+                <div class="zp-fig"><span><b>5 / 6</b></span></div>
+                <div class="zp-li"><span><i class="zp-dot r"></i>Sleep</span><b>Low</b></div>
+              </div>
+              <div class="zp-rec"><span class="zp-k">Recommendation</span><div>Keep screens off for the last hour before bed this week. Test again on Friday.</div></div>
+              <span class="zp-sp"></span>
+            </div>
+            <div class="zp-bar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </div></div>
+        <div class="at-card at-rec-zoom"><span class="zp-k">Recommendation &middot; Sleep</span><b>Keep screens off for the last hour before bed this week.</b><span>Melatonin is 24% below your own range. Test again on Friday to see if it recovers.</span></div>
+      </div>
+    </div>
+    <div class="at-recs">
+        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Sleep</span><b>Melatonin &minus;24% below your range</b><span>Keep screens off for the last hour before bed for 7 days. Test again on Friday.</span></div>
+        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Hormonal status</span><b>Cortisol +21% &middot; T:C ratio &minus;26%</b><span>Reduce high-intensity load for 24&ndash;48 hours and prioritise recovery and sleep.</span></div>
+        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Inflammation</span><b>Kynurenine +27% above your range</b><span>Plan an easier session and check the trend at your next sample.</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="at-pricing">
+  <div class="steplabel"><div class="wrap"><span class="steplabel-tag"><span class="tag-pl">Pricing</span></span></div></div>
+  <div class="wrap">
+    <div class="hd">
+      <h2 class="h2">Pick your plan.</h2>
+    </div>
+    <div class="at-pk" role="group" aria-label="Package">
+      <button type="button" class="on" aria-pressed="true">Core<small>25 biomarkers</small></button>
+      <button type="button" aria-pressed="false" disabled>Full panel<small>60+ &middot; coming soon</small></button>
+    </div>
+    <p class="at-pk-note">Core covers the 25 biomarkers behind your six indicators.</p>
+    <div class="at-offer"><span><b>Take a 6-month plan, get one month free.</b></span></div>
+    <div class="at-plans">
+      <div class="at-plan">
+        <span class="k">10-pack</span><h3>10 samples</h3>
+        <div class="pr">&euro;280<small>one-off</small></div>
+        <span class="sub">&euro;28 per sample &middot; valid for 3 months</span>
+        <ul><li>Test when it suits you</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <button class="btn" type="button" data-at-plan="pack">Choose 10-pack</button>
+      </div>
+      <div class="at-plan">
+        <span class="k">Plan S</span><h3>4 samples a month</h3>
+        <div class="pr">&euro;100<small>a month</small></div>
+        <span class="sub">&euro;25 per sample</span>
+        <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <button class="btn" type="button" data-at-plan="s">Choose S</button>
+      </div>
+      <div class="at-plan">
+        <span class="k">Plan M</span><h3>8 samples a month</h3>
+        <div class="pr">&euro;176<small>a month</small></div>
+        <span class="sub">&euro;22 per sample</span>
+        <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <button class="btn" type="button" data-at-plan="m">Choose M</button>
+      </div>
+      <div class="at-plan">
+        <span class="k">Plan L</span><h3>16 samples a month</h3>
+        <div class="pr">&euro;288<small>a month</small></div>
+        <span class="sub">&euro;18 per sample</span>
+        <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <button class="btn" type="button" data-at-plan="l">Choose L</button>
+      </div>
+    </div>
+    <p class="at-fine">Prices for the Core package. Pay in the app or here on the website.</p>
+  </div>
+</section>
+
+<section class="sec" id="at-download">
+  <div class="wrap">
+    <div class="at-dl2">
+      <div class="at-dl2-txt">
+        <span class="eyebrow">Get the app</span>
+        <h2 class="h2">Your first sample, this week.</h2>
+        <p class="lead">Download Biolyz, find your nearest sampling spot and see your results 72 hours later.</p>
+        <div class="at-stores">
+          <a class="at-store" href="#" data-at-store="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="at-store" href="#" data-at-store="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+        <div class="at-qr-box"><svg class="at-qr" viewBox="0 0 31 31" role="img" aria-label="QR code: www.biolyz.com/athletes" shape-rendering="crispEdges"><rect width="31" height="31" fill="#fff"/><path d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM29 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1z" fill="#181818"/></svg><p>Scan with your phone camera to open this page on your phone.</p></div>
+      </div>
+      <div class="at-dl2-ph" aria-hidden="true"><div class="iph"  aria-label="App: notification that your results are ready"><div class="iph-s">
+            <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
+            <div class="zp">
+              <div class="zp-c zp-ok"><b style="background:var(--c-blue)">B</b><span><b style="all:unset;font-weight:600">Biolyz</b><br>Your results are ready. 1 indicator to watch.</span></div>
+              <div class="zp-t">Hello, Lena<small>Last sample: Tue &middot; Next: Fri at your gym</small></div>
+              <div class="zp-c">
+                <span class="zp-k">Indicators in range</span>
+                <div class="zp-fig"><span><b>5 / 6</b></span></div>
+                <div class="zp-li"><span><i class="zp-dot r"></i>Sleep</span><b>Low</b></div>
+              </div>
+              <div class="zp-rec"><span class="zp-k">Recommendation</span><div>Keep screens off for the last hour before bed this week. Test again on Friday.</div></div>
+              <span class="zp-sp"></span>
+            </div>
+            <div class="zp-bar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="at-co" data-at-co hidden role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="at-co-box">
+    <div class="at-co-top"><div class="at-co-dots" data-at-co-dots><i></i><i></i><i></i></div><button type="button" data-at-co-x aria-label="Close">&times;</button></div>
+    <div data-at-co-body></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ======================================================================
+     PARTNER SOLUTION  ·  /partners. For gyms, pharmacies, practices and
+     other locations that want to become a sampling spot for the Athlete
+     Solution. Criteria and thresholds in [X] are placeholders (Nadine,
+     8 Dec 2026); the 5% revenue share is from her brief.
+     ====================================================================== -->
+<div class="page" id="p-partners" data-title="Biolyz Partner Solution" data-desc="Become a Biolyz sampling spot: gyms, pharmacies and practices offer one-minute saliva tests on site. Two partnership models, including a 5% revenue share." hidden>
+
+<header class="pagehead">
+  <div class="wrap inner">
+    <span class="eyebrow">Partner Solution</span>
+    <h1 class="h1">Become a Biolyz sampling spot.</h1>
+    <div class="btn-row"><a class="btn" href="/contact" data-link>Become a partner &#8599;&#xFE0E;</a></div>
+  </div>
+</header>
+
+<section class="sec at-what pt-what" aria-label="What Biolyz does for partners">
+  <div class="wrap">
+    <span class="eyebrow">What we do</span>
+    <h2 class="at-what-h">Biomarker testing, at your location.</h2>
+    <p class="at-what-p">Biolyz brings lab-grade saliva testing to gyms, pharmacies and practices. Your customers take a one-minute swab on site; collection, analysis and results in the app are handled by us, so you offer something new without extra workload.</p>
+    <ol class="pt-flow">
+      <li><i>01</i><b>Get in touch</b><span>Tell us about your location and your customers.</span></li>
+      <li><i>02</i><b>Set up your sampling spot</b><span>We set up the sampling stand and show your team how it works.</span></li>
+      <li><i>03</i><b>Customers sample on site</b><span>A one-minute saliva swab and a barcode scan, right at your location.</span></li>
+      <li><i>04</i><b>We collect and analyse</b><span>Pickup at least every 2 days, analysis in our lab, results in the app.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="pt-why">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow">What&rsquo;s in it for you</span>
+      <h2 class="h2">Something your customers can&rsquo;t get anywhere else.</h2>
+    </div>
+    <div class="pt-bl">
+      <div class="pt-bl-pic">
+        <img src="__IMG_athscan__" alt="A customer scans a Biolyz sample at the sampling stand in a gym">
+        <div class="pw-float pt-bl-float"><span class="wsc-float-row"><span class="wsc-float-k">Sampling spot</span><em class="ok">&#10003;</em></span><b class="pw-big">Your gym</b><span class="wsc-float-sub">Shown in the Biolyz app</span></div>
+      </div>
+      <ol class="pt-bl-list">
+          <li><span class="pt-bl-n">01</span><div><b>A reason to come back</b><span>Biomarker testing on site makes your location more attractive and gives customers a reason to return.</span></div></li>
+          <li><span class="pt-bl-n">02</span><div><b>Closer to your brand</b><span>Customers link their progress to your place. That builds loyalty and stickiness.</span></div></li>
+          <li><span class="pt-bl-n">03</span><div><b>Little effort on your side</b><span>A one-minute swab and a barcode scan. Collection, transport and the lab are handled by Biolyz.</span></div></li>
+          <li><span class="pt-bl-n">04</span><div><b>Revenue share</b><span>Once you qualify as an affiliated partner, you receive 5% of the revenue from every customer who comes through you.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec band-grey sec--tight" id="pt-criteria">
+  <div class="wrap">
+    <div class="pt-cl-wrap">
+      <div class="hd">
+        <span class="eyebrow">Criteria</span>
+        <h2 class="h2">What a sampling spot needs.</h2>
+        <p class="lead">So that every collection is worth it, for you and for us.</p>
+      </div>
+      <ul class="pt-cl">
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Steady footfall</b><small>A regular flow of customers through your location.</small></span><span class="pt-cl-v">Steady</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Samples a day</b><small>Around this many, so a sampling spot pays off.</small></span><span class="pt-cl-v">[X] / day</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Collection starts</b><small>We start collecting once this daily volume is reached.</small></span><span class="pt-cl-v">[X] / day</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Regular pickup</b><small>At least every 2 days. More often is better.</small></span><span class="pt-cl-v">Every 2 days</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="pt-models">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow">Two models</span>
+      <h2 class="h2">Start as a partner, grow into more.</h2>
+    </div>
+    <div class="feat-cols pt-feat2">
+      <div class="feat">
+        <span class="v">Base</span>
+        <span class="t">Give your customers something new.</span>
+        <span class="d">Where every partner starts. Biolyz sampling on site, customers more connected to your brand, collection and lab by Biolyz.</span>
+      </div>
+      <div class="feat">
+        <span class="v">Affiliated</span>
+        <span class="t">Share the revenue. Earned, not booked.</span>
+        <span class="d">Reach at least [X] samples a month and actively sell Biolyz. Every customer who signs up through you is linked to your location, and you receive 5% of the revenue from those customers.</span>
+      </div>
+    </div>
+    <div class="btn-row pt-cta"><a class="btn" href="/contact" data-link data-pt-cta>Become a partner &#8599;&#xFE0E;</a></div>
+  </div>
+</section>
+
+<section class="sec--xl band-blue">
+  <div class="wrap">
+    <span class="eyebrow">Partner Solution</span>
+    <h2 class="h2">Become a sampling spot in your city.</h2>
+    <div class="btn-row" style="margin-top:var(--sp-lg)"><a class="btn btn--ink" href="/contact" data-link>Contact us &#8599;&#xFE0E;</a></div>
+  </div>
+</section>
+
+</div>
+
+<!-- ======================================================================
      NEWSLETTER  ·  /newsletter, linked from Social Media. The waitlist's
      email-only form, without the athlete view below it.
      ====================================================================== -->
@@ -6238,7 +7781,7 @@ markers: 60+
 <header class="pagehead tm-head">
   <div class="wrap inner">
     <span class="eyebrow">Team</span>
-    <h1 class="tm-h1">We are <span class="tm-roll" data-roll aria-label="one team"><span class="tm-track"><span>one team.</span><span>sport scientists.</span><span>chemists.</span><span>medical doctors.</span><span>data scientists.</span><span>partners.</span><span>investors.</span><span>athletes.</span><span>one team.</span></span></span></h1>
+    <h1 class="tm-h1">We are <span class="tm-roll" data-roll aria-label="one team"><span class="tm-track"><span>one team.</span><span>sport scientists.</span><span>chemists.</span><span>medical doctors.</span><span>data scientists.</span><span>IT.</span><span>partners.</span><span>investors.</span><span>athletes.</span><span>one team.</span></span></span></h1>
     <div class="tm-figs">
       <div><b>25+</b><span>Specialists</span></div>
       <div><b>3</b><span>In-house labs, Dortmund, Tulln and London</span></div>
@@ -8374,7 +9917,9 @@ method:  LC-MS/MS
       </div>
       <nav class="fcol" aria-label="Solution">
         <span class="ft">Solution</span>
-        <a href="/product" data-link>Solution</a>
+        <a href="/product" data-link>Team Solution</a>
+        <a href="/athletes" data-link>Athlete Solution</a>
+        <a href="/partners" data-link>Partner Solution</a>
         <a href="/science" data-link>Science</a>
         <a href="/biomarkers" data-link>Biomarkers</a>
         <a href="/compare/point-of-care" data-link>Comparison: vs point of care</a>
@@ -8487,6 +10032,8 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
   var ROUTES = {
     '/': 'p-home',
     '/product': 'p-product',
+    '/athletes': 'p-athletes',
+    '/partners': 'p-partners',
     '/science': 'p-science',
     '/biomarkers': 'p-biomarkers',
     '/about': 'p-about',
@@ -8757,7 +10304,7 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
      home — Product and Science both have one now too. */
   function onScroll() {
     var current = pages.filter(function (p) { return !p.hidden; })[0];
-    var hero = current ? current.querySelector('.hero') : null;
+    var hero = current ? current.querySelector('.hero, .at-hero') : null;
     var past = hero ? window.scrollY > hero.offsetHeight - 120 : true;
     nav.classList.toggle('on-dark', !!hero && !past && !nav.classList.contains('nav-open'));
   }
@@ -8908,10 +10455,10 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
       // arrives (so each step fades straight into the next); it only goes
       // once the last step's section has scrolled away.
       for (var i = 0; i < labels.length; i++) {
-        if (labels[i].getBoundingClientRect().top < navH + 8) { active = labels[i]; }
+        if (labels[i].offsetParent && labels[i].getBoundingClientRect().top < navH + 8) { active = labels[i]; }
       }
-      if (active && active === labels[labels.length - 1] &&
-          active.parentElement.getBoundingClientRect().bottom < navH + 80) { active = null; }
+      if (active && (active === labels[labels.length - 1] || page.id === 'p-athletes') &&
+          active.parentElement.getBoundingClientRect().bottom < navH + 80) { active = null; }   // Athlete page: unnumbered sections sit between the steps
       if (!active) { holder.classList.remove('is-on'); shown = null; return; }
       var tag = active.querySelector('.steplabel-tag');
       holder.style.left = tag.getBoundingClientRect().left + 'px';
@@ -9120,6 +10667,379 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
       if (b && b.getAttribute('aria-selected') !== 'true') selectTab(scope, b.dataset.tab);
     });
   });
+
+  /* Athlete Solution (/athletes): indicator tabs in the phone, postcode search
+     on the city map, the one-minute timer and the checkout sheet. */
+  (function () {
+    var page = document.getElementById('p-athletes');
+    if (!page) return;
+    var q = function (s) { return page.querySelector(s); };
+    var eur = function (v) { return '€' + v; };
+
+    [].forEach.call(page.querySelectorAll('[data-at-go]'), function (b) {
+      b.addEventListener('click', function () { document.getElementById(b.dataset.atGo).scrollIntoView({ behavior: 'smooth' }); });
+    });
+
+    /* Indicators: the same six as on the Team Solution, values from there too. */
+    var IX = [
+      ['Inflammation', 'Is there a concern about inflammatory / immune activation?', [['PGF2α', '+4%'], ['Neopterin', '+9%'], ['Kynurenine', '+27%', 1], ['Tryptophan', '-6%'], ['Phe/Tyr', '+3%'], ['Kyn/Trp', '+22%', 1]]],
+      ['Metabolic stress', 'Is there a concern about elevated purine / metabolic turnover?', [['Hypoxanthine', '+24%', 1], ['Xanthine', '+7%'], ['Xanthine/Hypoxanthine', '-4%'], ['Uric acid', '+2%']]],
+      ['Hormonal status', 'Is there a concern about anabolic–catabolic balance?', [['Cortisol', '+21%', 1], ['Testosterone', '-8%'], ['Testosterone:Cortisol ratio', '-26%', 1]]],
+      ['Psychological stress', 'Is there a concern about stress-response activation?', [['Cortisol AM', '+6%'], ['DHEAS', '-3%'], ['Alpha-amylase', '+23%', 1]]],
+      ['Sleep', 'Is there a concern about circadian / sleep disruption?', [['Melatonin', '-24%', 1], ['Trigonelline', '+4%']]],
+      ['Hydration', 'Is there a concern about fluid balance / hydration status?', [['Salivary creatinine', '+3%'], ['Protein concentration', '-2%']]]
+    ];
+
+
+    /* Onboarding in the first phone: tap through, the strip slides one screen per step. */
+    var flow = q('[data-at-flow]');
+    if (flow) {
+      var strip = flow.querySelector('.zp-flow'), fdots = q('[data-at-flow-dots]').children, typed = false;
+      var go = function (n) {
+        strip.style.transform = 'translateX(' + (-100 * n) + '%)';
+        [].forEach.call(fdots, function (d, i) { d.classList.toggle('on', i === n); });
+        q('[data-at-floats]').classList.toggle('on', n === 4);
+        if (n === 0) {                       // start again: clear what was entered
+          typed = false;
+          [].forEach.call(flow.querySelectorAll('.zp-in[data-type]'), function (f) { if (f.dataset.ph) f.textContent = f.dataset.ph; f.classList.remove('typed'); });
+          [].forEach.call(flow.querySelectorAll('.zp-tog.on, .zp-pick .zp-box.on'), function (t) { t.classList.remove('on'); });
+          [].forEach.call(page.querySelectorAll('.at-fl.hit'), function (f) { f.classList.remove('hit'); });
+          var pci = flow.querySelector('[data-at-pcin]'); if (pci) pci.value = '';
+        }
+        if (n === 1 && !typed) {             // type the example email and password
+          typed = true;
+          var fs = flow.querySelectorAll('.zp-in[data-type]');
+          var type = function (k) {
+            if (k >= fs.length) return;
+            var f = fs[k], t = f.dataset.type, j = 0;
+            f.dataset.ph = f.dataset.ph || f.textContent; f.classList.add('typing', 'typed');
+            var iv = setInterval(function () {
+              f.textContent = t.slice(0, ++j);
+              if (j >= t.length) { clearInterval(iv); f.classList.remove('typing'); type(k + 1); }
+            }, 45);
+          };
+          setTimeout(function () { type(0); }, 450);
+        }
+      };
+      flow.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-go]');
+        if (b) { go(+b.dataset.go); return; }
+        var t = e.target.closest('.zp-tg');
+        if (t) {                             // connecting asks for consent first; disconnecting does not
+          var tg = t.querySelector('.zp-tog'), w = t.textContent.trim();
+          if (tg.classList.contains('on')) { tg.classList.remove('on'); [].forEach.call(page.querySelectorAll('.at-fl'), function (f) { if (f.dataset.w === w) f.classList.remove('hit'); }); return; }
+          var cs = flow.querySelector('[data-at-consent]'), P = {
+            Garmin: ['garmin.com', '#000', '#fff', '#007cc3', ['Activities', 'Heart rate', 'Sleep']],
+            WHOOP: ['whoop.com', '#000', '#fff', '#fff', ['Recovery', 'Strain', 'Sleep']],
+            Oura: ['ouraring.com', '#151821', '#fff', '#fff', ['Sleep', 'Readiness', 'Activity']],
+            Wahoo: ['wahoofitness.com', '#fff', '#111', '#111', ['Workouts', 'Heart rate']],
+            TrainingPeaks: ['trainingpeaks.com', '#fff', '#1e1e1e', '#1b6ac9', ['Workouts', 'Training load']]
+          }[w] || ['', '#fff', '#111', '#111', ['Training data']];
+          var au = cs.querySelector('.zp-auth');
+          au.style.setProperty('--ab', P[1]); au.style.setProperty('--af', P[2]); au.style.setProperty('--aa', P[3]);
+          au.style.setProperty('--inv', P[2] === '#fff' ? 1 : 0);
+          cs.querySelector('[data-consent-host]').textContent = P[0];
+          cs.querySelector('[data-consent-name]').textContent = w;
+          var chip = [].filter.call(page.querySelectorAll('.at-fl'), function (f) { return f.dataset.w === w; })[0];
+          cs.querySelector('[data-consent-logo]').innerHTML = chip ? chip.innerHTML : '<b>' + w + '</b>';
+          cs.querySelector('[data-consent-list]').innerHTML = P[4].map(function (d) { return '<li>' + d + '</li>'; }).join('');
+          cs.hidden = false; cs._row = t; return;
+        }
+        if (e.target.closest('[data-consent-yes]') || e.target.closest('[data-consent-no]')) {
+          var cs2 = flow.querySelector('[data-at-consent]'), yes = !!e.target.closest('[data-consent-yes]'), row = cs2._row;
+          if (yes && row) { row.querySelector('.zp-tog').classList.add('on'); var w2 = row.textContent.trim();
+            [].forEach.call(page.querySelectorAll('.at-fl'), function (f) { if (f.dataset.w === w2) f.classList.add('hit'); }); }
+          cs2.hidden = true; return;
+        }
+        var pk = e.target.closest('.zp-pick');
+        if (pk) { [].forEach.call(flow.querySelectorAll('.zp-pick .zp-box'), function (x) { x.classList.toggle('on', pk.contains(x)); }); return; }
+        var pl = e.target.closest('.zp-pills button');
+        if (pl) [].forEach.call(pl.parentNode.children, function (x) { x.classList.toggle('on', x === pl); });
+        if (pl && pl.parentNode.hasAttribute('data-at-city')) [].forEach.call(flow.querySelectorAll('[data-at-cityname]'), function (x) { x.textContent = pl.textContent; });
+      });
+      go(0);
+    }
+
+    /* Sampling points. Nothing third-party loads until the visitor asks: "Show
+       the map" or a postcode search loads Leaflet (cdnjs) and OpenStreetMap
+       tiles, finds the postcode with Nominatim and the gyms and pharmacies with
+       Overpass, live: every gym and pharmacy in the city (Nadine, 8 Dec 2026). */
+    var CITY = [
+      ['Cologne', 50.938, 6.96, 'K\u00f6ln'], ['Dortmund', 51.514, 7.468, 'Dortmund'], ['Leverkusen', 51.031, 7.0, 'Leverkusen'],
+      ['Hamburg', 53.551, 9.993, 'Hamburg'], ['Munich', 48.137, 11.575, 'M\u00fcnchen'], ['London', 51.507, -0.128, 'London']
+    ];
+    var out = q('[data-at-pc-out]'), near = q('[data-at-near]'), cityT = q('[data-at-cities]');
+    var map = null, layer = null, me = null, places = {}, cur = null;
+    cityT.innerHTML = CITY.map(function (c, i) { return '<button type="button" role="tab" data-i="' + i + '">' + c[0] + '</button>'; }).join('');
+    var km = function (a, b, c, d) {
+      var r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r;
+      return Math.sqrt(x * x + y * y) * 6371;
+    };
+    var css = function (u) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.appendChild(l); };
+    var js = function (u) { return new Promise(function (ok, no) { var t = document.createElement('script'); t.src = u; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); };
+    var leaflet = null;
+    function loadMap() {
+      if (leaflet) return leaflet;
+      css('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
+      leaflet = js('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js').then(function () {
+        q('[data-at-map-off]').remove();
+        map = L.map(q('[data-at-map]'), { scrollWheelZoom: false, attributionControl: true }).setView([51.2, 6.5], 6);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+        layer = L.layerGroup().addTo(map);
+      });
+      return leaflet;
+    }
+    var icon = function (cls) { return L.divIcon({ className: '', html: '<div class="at-pin ' + (cls || '') + '"></div>', iconSize: [14, 14] }); };
+    function gyms(c) {                           // every gym and pharmacy in one city
+      if (places[c[0]]) return Promise.resolve(places[c[0]]);
+      var bb = [c[1] - .18, c[2] - .28, c[1] + .18, c[2] + .28].join(',');
+      var ql = '[out:json][timeout:20];(nwr["leisure"="fitness_centre"](' + bb + ');nwr["amenity"="pharmacy"](' + bb + '););out center tags;';
+      var EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+      var ask = function (k) {                   // one server after the other, 10 s each
+        if (k >= EP.length) return Promise.reject(new Error('overpass'));
+        var ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(function () { ac.abort(); }, 10000);
+        return fetch(EP[k], { method: 'POST', body: 'data=' + encodeURIComponent(ql), signal: ac && ac.signal })
+          .then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error(r.status); return r.json(); })
+          .catch(function () { clearTimeout(tm); return ask(k + 1); });
+      };
+      return ask(0)
+        .then(function (d) {
+          var list = d.elements.map(function (e) {
+            var t = e.tags || {}, ph = t.amenity === 'pharmacy';
+            if (!t.name) return null;
+            var ad = [[t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), t['addr:postcode']].filter(Boolean).join(', ');
+            return { n: t.name, a: ad || (ph ? 'Pharmacy' : 'Gym'), lat: e.lat || e.center.lat, lon: e.lon || e.center.lon, k: ph ? 'Pharmacy' : 'Gym' };
+          }).filter(Boolean);
+          return (places[c[0]] = list);
+        });
+    }
+    var lastFrom = null;
+    function show(c, from, flt, fname) {        // city c, optionally sorted by distance from [lat, lon], optionally one chain
+      cur = c; lastFrom = from || null;
+      [].forEach.call(cityT.children, function (b) { b.classList.toggle('on', +b.dataset.i === CITY.indexOf(c)); });
+      return loadMap().then(function () {
+        near.innerHTML = '<li style="cursor:default">Loading sampling points in ' + c[0] + '&hellip;</li>';
+        return gyms(c);
+      }).then(function (list) {
+        layer.clearLayers();
+        var o = from || [c[1], c[2]];
+        if (from) layer.addLayer(L.marker(from, { icon: icon('me') }));
+        if (flt) list = list.filter(function (p) { return flt.test(p.n); });
+        var sorted = list.map(function (p) { return Object.assign({ d: km(o[0], o[1], p.lat, p.lon) }, p); }).sort(function (x, y) { return x.d - y.d; });
+        var mk = sorted.map(function (p) {
+          var m = L.marker([p.lat, p.lon], { icon: icon() }).bindPopup('<b>' + p.n + '</b><br>' + p.a);
+          layer.addLayer(m); return m;
+        });
+        if (!sorted.length) { near.innerHTML = '<li style="cursor:default">' + (fname ? 'No ' + fname + ' found in ' + c[0] + ' on the map.' : 'No sampling points found on the map here yet. They are listed in the app.') + '</li>'; map.setView(o, 12); return; }
+        var top = sorted.slice(0, 3);
+        near.innerHTML = top.map(function (p, i) {
+          return '<li data-k="' + i + '"><span>' + (i + 1) + '</span><b>' + p.n + '</b><small>' + p.k + ' &middot; ' + p.a + '</small><em>' + (p.d < 1 ? Math.round(p.d * 1000) + ' m' : p.d.toFixed(1) + ' km') + '</em></li>';
+        }).join('');
+        near.onclick = function (e) { var li = e.target.closest('li[data-k]'); if (li) { var m = mk[+li.dataset.k]; map.setView(m.getLatLng(), 15); m.openPopup(); } };
+        map.fitBounds(L.latLngBounds([o].concat(top.map(function (p) { return [p.lat, p.lon]; }))).pad(.3), { maxZoom: 14 });
+      }).catch(function () {
+        if (from) out.innerHTML = '<b>We are in ' + c[0] + '.</b>';
+        if (map) { layer.clearLayers(); if (from) layer.addLayer(L.marker(from, { icon: icon('me') })); map.setView(from || [c[1], c[2]], 12); }
+        near.innerHTML = '<li style="cursor:default">' + (map ? 'Sampling points in ' + c[0] + ' could not load right now. They are all listed in the app.' : 'The map could not load right now. Please try again in a moment.') + '</li>';
+      });
+    }
+    cityT.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { out.textContent = ''; show(CITY[+b.dataset.i]); } });
+    q('[data-at-map-load]').addEventListener('click', function () { show(CITY[0]); });
+    q('[data-at-pc]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = q('#at-pc-in').value.trim();
+      if (!v) return;
+      var cc = /^[0-9]{5}$/.test(v) ? 'de' : /^[a-z]{1,2}[0-9]/i.test(v) ? 'gb' : null;
+      if (!cc) { out.textContent = 'Please enter a German postcode (5 digits) or a UK postcode.'; return; }
+      out.textContent = 'Searching\u2026';
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=' + cc + '&postalcode=' + encodeURIComponent(v))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.length) { out.textContent = 'We could not find this postcode.'; return; }
+          var at = [+d[0].lat, +d[0].lon];
+          var best = CITY.map(function (c) { return [km(at[0], at[1], c[1], c[2]), c]; }).sort(function (x, y) { return x[0] - y[0]; })[0];
+          if (best[0] > 35) {
+            out.innerHTML = '<b>Not in your area yet.</b> Our nearest city is ' + best[1][0] + ', ' + Math.round(best[0]) + ' km away. <a href="/waitlist" data-link>Join the waitlist</a> and we let you know.';
+            show(best[1]);
+            return;
+          }
+          out.innerHTML = '<b>We are in ' + best[1][0] + '.</b> Your nearest sampling points:';
+          show(best[1], at);
+        })
+        .catch(function () { out.textContent = 'The search could not run right now. Please try again in a moment.'; });
+    });
+
+
+    /* Round 2: pop-ins when on screen, floating logos, chains on the map, the indicator zoom. */
+    var pio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); pio.unobserve(e.target); } });
+    }, { threshold: .35 }) : null;
+    [].forEach.call(page.querySelectorAll('.at-popin'), function (el) { if (pio) pio.observe(el); else el.classList.add('in'); });
+
+    var hc = q('[data-at-hcities]');
+    if (hc) hc.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      document.getElementById('at-points').scrollIntoView({ behavior: 'smooth' });
+      CITY.forEach(function (c) { if (c[0] === b.textContent) show(c); });
+    });
+    var loc = q('[data-at-loc]');            // the visitor's own location, asked by the browser
+    if (loc) loc.addEventListener('click', function () {
+      if (!navigator.geolocation) { out.textContent = 'Your browser cannot share your location.'; return; }
+      out.textContent = 'Finding your location\u2026';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var at = [pos.coords.latitude, pos.coords.longitude];
+        var best = CITY.map(function (c) { return [km(at[0], at[1], c[1], c[2]), c]; }).sort(function (x, y) { return x[0] - y[0]; })[0];
+        if (best[0] > 35) { out.innerHTML = '<b>Not in your area yet.</b> Our nearest city is ' + best[1][0] + ', ' + Math.round(best[0]) + ' km away.'; show(best[1]); return; }
+        out.innerHTML = '<b>We are in ' + best[1][0] + '.</b> Your nearest sampling points:';
+        show(best[1], at);
+      }, function () { out.textContent = 'Location not shared. Enter your postcode instead.'; });
+    });
+
+    var IXP = q('[data-at-ixl]'), ZM = q('[data-at-zoom]');
+    var spark = function (x) {
+      var f = x[2].filter(function (m) { return m[2]; })[0], y = [42, 38, 46, 40, 44, 37, 45];
+      y.push(!f ? 41 : f[1].charAt(0) === '-' ? 74 : 12);
+      var pts = y.map(function (v, k) { return (10 + k * 25.5).toFixed(1) + ',' + v; }), last = y.length - 1;
+      return '<svg class="mk-chart" viewBox="0 0 200 86" aria-hidden="true"><rect x="4" y="28" width="192" height="30" fill="#f3f4f6"/><polyline points="' + pts.join(' ') +
+        '" fill="none" stroke="#181818" stroke-width="1.6"/>' + y.map(function (v, k) {
+          return '<rect x="' + (6.5 + k * 25.5).toFixed(1) + '" y="' + (v - 3.5) + '" width="7" height="7" fill="' + (k === last && f ? '#d92d20' : '#a0a0a0') + '"/>';
+        }).join('') + '</svg>';
+    };
+    IXP.innerHTML = IX.map(function (x, i) {
+      var f = x[2].some(function (m) { return m[2]; });
+      return '<button type="button" data-i="' + i + '"><span><i class="zp-dot' + (f ? ' r' : '') + '"></i>' + x[0] + '</span><em>' + x[2].length + ' markers</em></button>';
+    }).join('');
+    function zoom(i, btn) {
+      var x = IX[i];
+      [].forEach.call(IXP.children, function (b) { b.classList.toggle('on', b === btn); });
+      var pr = ZM.parentNode.getBoundingClientRect(), br2 = btn.getBoundingClientRect();
+      ZM.style.setProperty('--oy', (br2.top - pr.top) + 'px'); ZM.style.setProperty('--ox', '0px');
+      ZM.innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button><span class="zp-k">Indicator</span><h4>' + x[0] + '</h4>' + spark(x) +
+        x[2].map(function (m) { return '<div class="zv' + (m[2] ? ' bad' : '') + '"><span>' + m[0] + '</span><b>' + m[1] + '</b></div>'; }).join('') + '<p>' + x[1] + '</p>';
+      ZM.classList.remove('on'); void ZM.offsetWidth; ZM.classList.add('on');
+    }
+    IXP.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) zoom(+b.dataset.i, b); });
+    ZM.addEventListener('click', function (e) { if (e.target.closest('.x')) { ZM.classList.remove('on'); [].forEach.call(IXP.children, function (b) { b.classList.remove('on'); }); } });
+    if (pio) { var zio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { zio.disconnect(); setTimeout(function () { zoom(2, IXP.children[2]); }, 400); } }, { threshold: .5 }); zio.observe(IXP); }
+
+
+
+
+    /* Insights: Back / Next step through the three views; the cards pop out again each time. */
+    var ins = q('[data-at-ins]');
+    if (ins) {
+      var slides = [].slice.call(ins.querySelectorAll('.at-feat')), idots = q('[data-ins-dots]').children, cur2 = 0;
+      var showIns = function (n) {
+        cur2 = (n + slides.length) % slides.length;
+        slides.forEach(function (sl, k) {
+          sl.classList.toggle('on', k === cur2);
+          if (k === cur2) { sl.classList.remove('in'); void sl.offsetWidth; setTimeout(function () { sl.classList.add('in'); }, 60); }
+        });
+        [].forEach.call(idots, function (d, k) { d.classList.toggle('on', k === cur2); });
+      };
+      q('[data-ins-next]').addEventListener('click', function () { showIns(cur2 + 1); });
+      q('[data-ins-prev]').addEventListener('click', function () { showIns(cur2 - 1); });
+      [].forEach.call(idots, function (d, k) { d.style.cursor = 'pointer'; d.addEventListener('click', function () { showIns(k); }); });
+      slides[0].classList.add('on');
+    }
+
+    /* Laptop: the three phones beside the process steps drift at different speeds as you scroll. */
+    var plx = q('[data-at-parallax]');
+    if (plx && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var lay = [[plx.querySelector('.at-trio-l'), .18], [plx.querySelector('.at-trio-c'), -.08], [plx.querySelector('.at-trio-r'), .3]], tick = false;
+      var move = function () {
+        tick = false; if (page.hidden || innerWidth < 900) return;
+        var r = plx.getBoundingClientRect(), d = (r.top + r.height / 2 - innerHeight / 2);
+        lay.forEach(function (l) { if (l[0]) l[0].style.translate = '0 ' + Math.round(d * l[1]) + 'px'; });
+      };
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(move); } }, { passive: true });
+      move();
+    }
+
+    /* The one-minute timer in the sampling phone counts down while it is on screen. */
+    var ring = q('[data-at-timer]'), left = 60;
+    setInterval(function () {
+      if (page.hidden || !ring.getBoundingClientRect().height) return;
+      left = left <= 0 ? 60 : left - 1;
+      ring.textContent = '0:' + (left < 10 ? '0' : '') + left;
+    }, 1000);
+
+    /* Checkout. Payment runs on Stripe: put a Stripe Payment Link per plan and
+       term in STRIPE (e.g. 's6': 'https://buy.stripe.com/...'). Until then the
+       last step says payment opens soon. */
+    var STRIPE = {};
+    var PLAN = {
+      pack: { name: '10-pack', per: 28, txt: '10 samples, valid for 3 months', total: 'Total ' + eur(280) },
+      s: { name: 'Plan S', per: 25, wk: 4 },     // wk = samples a month (4 weeks)
+      m: { name: 'Plan M', per: 22, wk: 8 },
+      l: { name: 'Plan L', per: 18, wk: 16 }
+    };
+    var co = q('[data-at-co]'), body = q('[data-at-co-body]'), st = {};
+    function dots(n) { [].forEach.call(q('[data-at-co-dots]').children, function (d, i) { d.classList.toggle('on', i <= n); }); }
+    function opt(k, on, b, s, tag) {
+      return '<button type="button" class="at-opt' + (on ? ' on' : '') + '" data-v="' + k + '"><span><b>' + b + '</b><small>' + s + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</button>';
+    }
+    function sub(p) { return p.wk ? p.wk + ' samples a month &middot; ' + eur(p.per) + ' per sample' : p.txt + ' &middot; ' + eur(p.per) + ' per sample'; }
+    function step(n) {
+      st.n = n; dots(n);
+      var p = PLAN[st.plan], h = '';
+      if (n === 0) {
+        h = '<h3>Your plan</h3>' + Object.keys(PLAN).map(function (k) { return opt(k, k === st.plan, PLAN[k].name, sub(PLAN[k])); }).join('') +
+          '<div class="at-co-nav"><button class="btn" type="button" data-next>Continue</button></div>';
+      } else if (n === 1) {
+        h = '<h3>How long?</h3>' + opt('1', st.term === '1', 'Monthly', eur(p.per * p.wk) + ' a month') +
+              opt('6', st.term === '6', '6 months', eur(p.per * p.wk) + ' a month', '1 month free') +
+          '<div class="at-co-nav"><button class="btn btn--ghost" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>';
+      } else {
+        h = '<h3>Summary</h3><div class="at-co-sum">' +
+          '<div><span>Package</span><span>Core &middot; 25 biomarkers</span></div>' +
+          '<div><span>Plan</span><span>' + p.name + '</span></div>' +
+          '<div><span>Samples</span><span>' + (p.wk ? p.wk + ' a month' : '10, valid 3 months') + '</span></div>' +
+          '<div><span>Price per sample</span><span>' + eur(p.per) + '</span></div>' +
+          (p.wk ? '<div><span>Term</span><span>' + (st.term === '6' ? '6 months + 1 month free' : 'Monthly') + '</span></div>' : '') +
+          '<div class="tot"><span>' + (p.wk ? 'Per month' : 'Total') + '</span><span>' + eur(p.wk ? p.per * p.wk : 280) + '</span></div></div>' +
+          '<button class="btn at-co-pay" type="button" data-pay style="width:100%">Pay securely with Stripe</button>' +
+          '<div class="at-co-nav"><button class="btn btn--ghost" type="button" data-back>Back</button></div>' +
+          '<p class="at-co-note">You enter your details and card on Stripe&rsquo;s secure page.</p><div data-pay-msg></div>';
+      }
+      body.innerHTML = h;
+    }
+    function open(plan) {
+      st = { plan: plan, term: '6', city: null };
+      co.hidden = false; document.body.style.overflow = 'hidden'; step(0);
+    }
+    function close() { co.hidden = true; document.body.style.overflow = ''; }
+    [].forEach.call(page.querySelectorAll('[data-at-plan]'), function (b) {
+      b.addEventListener('click', function () { open(b.dataset.atPlan); });
+    });
+    q('[data-at-co-x]').addEventListener('click', close);
+    co.addEventListener('click', function (e) {
+      if (e.target === co) { close(); return; }
+      var o = e.target.closest('.at-opt');
+      if (o) {
+        var v = o.dataset.v;
+        if (st.n === 0) st.plan = v; else st.term = v;
+        step(st.n); return;
+      }
+      if (e.target.closest('[data-next]')) step(st.n === 0 && !PLAN[st.plan].wk ? 2 : st.n + 1);
+      else if (e.target.closest('[data-back]')) step(st.n === 2 && !PLAN[st.plan].wk ? 0 : st.n - 1);
+      else if (e.target.closest('[data-pay]')) {
+        var key = st.plan + (PLAN[st.plan].wk ? st.term : ''), link = STRIPE[key];
+        if (link) { location.href = link; return; }
+        q('[data-pay-msg]').innerHTML = '<p class="at-co-msg">Online payment opens soon. Until then you can book in the app.</p>';
+      }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !co.hidden) close(); });
+
+    /* Store links: fill in once the app is live in the stores. */
+    var STORE = { ios: '', android: '' };
+    [].forEach.call(page.querySelectorAll('[data-at-store]'), function (a) {
+      var u = STORE[a.dataset.atStore];
+      if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+      else a.addEventListener('click', function (e) { e.preventDefault(); });
+    });
+  })();
+
 
   /* Biomarker panel: filters the analyte <details> list by name as you type,
      rather than a separate results page — there is no server, so search is
