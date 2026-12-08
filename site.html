@@ -3448,6 +3448,9 @@ button.pt-model.pt-model--alt{background:var(--c-blue); color:#fff; border-color
 .zp-scr button.zp-auth-btn--2{background:transparent; color:var(--af); border:1px solid color-mix(in srgb, var(--af) 30%, transparent)}
 @media (min-width:900px){ #p-athletes .at-what{padding-bottom:var(--sp-md) !important} #p-athletes .at-proc{padding-top:var(--sp-md) !important} }
 @media (min-width:900px){ .at-what:not(.pt-what) .at-what-flow{display:none !important} .at-what:not(.pt-what) .wrap{display:block} }
+.pt-fl{list-style:none; padding:0; margin:.3rem 0 0; display:grid; gap:.45rem; color:var(--text-2)}
+.pt-fl li{display:grid; grid-template-columns:1rem 1fr; gap:.5rem}
+.pt-fl li::before{content:"\2022"; color:var(--c-blue)}
 /* app download */
 .at-dl{display:grid; gap:var(--sp-xl); align-items:center}
 .at-stores{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:var(--sp-lg)}
@@ -7632,7 +7635,7 @@ markers: 25 core
 <header class="pagehead">
   <div class="wrap inner">
     <span class="eyebrow">Partner Solution</span>
-    <h1 class="h1">Become a Biolyz sampling spot.</h1>
+    <h1 class="h1">Your location. Our lab. Their results.</h1>
     <div class="btn-row"><a class="btn" href="/contact" data-link>Become a partner &#8599;&#xFE0E;</a></div>
   </div>
 </header>
@@ -7663,8 +7666,8 @@ markers: 25 core
         <div class="pw-float pt-bl-float"><span class="wsc-float-row"><span class="wsc-float-k">Sampling spot</span><em class="ok">&#10003;</em></span><b class="pw-big">Your gym</b><span class="wsc-float-sub">Shown in the Biolyz app</span></div>
       </div>
       <ol class="pt-bl-list">
-          <li><span class="pt-bl-n">01</span><div><b>A reason to come back</b><span>Biomarker testing on site makes your location more attractive and gives customers a reason to return.</span></div></li>
-          <li><span class="pt-bl-n">02</span><div><b>Closer to your brand</b><span>Customers link their progress to your place. That builds loyalty and stickiness.</span></div></li>
+          <li><span class="pt-bl-n">01</span><div><b>Keep them coming back.</b><span>On-site biomarker testing sets your location apart and turns a single visit into a routine.</span></div></li>
+          <li><span class="pt-bl-n">02</span><div><b>Part of their progress.</b><span>Every result carries your location, so customers connect their progress with your brand.</span></div></li>
           <li><span class="pt-bl-n">03</span><div><b>Little effort on your side</b><span>A one-minute swab and a barcode scan. Collection, transport and the lab are handled by Biolyz.</span></div></li>
           <li><span class="pt-bl-n">04</span><div><b>Revenue share</b><span>Once you qualify as an affiliated partner, you receive 5% of the revenue from every customer who comes through you.</span></div></li>
       </ol>
@@ -7677,8 +7680,8 @@ markers: 25 core
     <div class="pt-cl-wrap">
       <div class="hd">
         <span class="eyebrow">Criteria</span>
-        <h2 class="h2">What a sampling spot needs.</h2>
-        <p class="lead">So that every collection is worth it, for you and for us.</p>
+        <h2 class="h2">Is your location a fit?</h2>
+        <p class="lead">Tick these four boxes and every pickup pays off, for you and for us.</p>
       </div>
       <ul class="pt-cl">
         <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Steady footfall</b><small>A regular flow of customers through your location.</small></span><span class="pt-cl-v">Steady</span></li>
@@ -7700,12 +7703,12 @@ markers: 25 core
       <div class="feat">
         <span class="v">Base</span>
         <span class="t">Give your customers something new.</span>
-        <span class="d">Where every partner starts. Biolyz sampling on site, customers more connected to your brand, collection and lab by Biolyz.</span>
+        <ul class="pt-fl"><li>Where every partner starts</li><li>Biolyz sampling on site</li><li>Customers more connected to your brand</li><li>Collection and lab by Biolyz</li></ul>
       </div>
       <div class="feat">
         <span class="v">Affiliated</span>
         <span class="t">Share the revenue. Earned, not booked.</span>
-        <span class="d">Reach at least [X] samples a month and actively sell Biolyz. Every customer who signs up through you is linked to your location, and you receive 5% of the revenue from those customers.</span>
+        <ul class="pt-fl"><li>From [X] samples a month</li><li>You actively sell Biolyz</li><li>Every customer who signs up through you is linked to your location</li><li>5% of the revenue from those customers</li></ul>
       </div>
     </div>
     <div class="btn-row pt-cta"><a class="btn" href="/contact" data-link data-pt-cta>Become a partner &#8599;&#xFE0E;</a></div>
