@@ -3470,7 +3470,7 @@ button.pt-model.pt-model--alt{background:var(--c-blue); color:#fff; border-color
 .pt-tg-r b{font-weight:400; font-size:clamp(3rem,7vw,5.5rem); letter-spacing:-.045em; line-height:.95}
 .pt-tg-r span{color:var(--text-2); max-width:26ch}
 @keyframes ptTg{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
-@media (min-width:900px){ .pt-tg-p{grid-template-columns:1.2fr 1fr; padding:var(--sp-2xl,3rem)} .pt-tg-r{align-items:flex-end; text-align:right} }
+@media (min-width:900px){ .pt-tg-p[data-p="aff"]{grid-template-columns:1.2fr 1fr} .pt-tg-p{ padding:var(--sp-2xl,3rem)} .pt-tg-r{align-items:flex-end; text-align:right} }
 
 /* app download */
 .at-dl{display:grid; gap:var(--sp-xl); align-items:center}
@@ -7648,8 +7648,8 @@ markers: 25 core
 <!-- ======================================================================
      PARTNER SOLUTION  ·  /partners. For gyms, pharmacies, practices and
      other locations that want to become a sampling spot for the Athlete
-     Solution. Criteria and thresholds in [X] are placeholders (Nadine,
-     8 Dec 2026); the 5% revenue share is from her brief.
+     Solution. Thresholds (10 and 20 samples a day, 600 a month for Affiliated)
+     and the 5% revenue share are from Nadine (Dec 2026).
      ====================================================================== -->
 <div class="page" id="p-partners" data-title="Biolyz Partner Solution" data-desc="Become a Biolyz sampling spot: gyms, pharmacies and practices offer one-minute saliva tests on site. Two partnership models, including a 5% revenue share." hidden>
 
@@ -7709,8 +7709,8 @@ markers: 25 core
       </div>
       <ul class="pt-cl">
         <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Steady footfall</b><small>A regular flow of customers through your location.</small></span><span class="pt-cl-v">Steady</span></li>
-        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Samples a day</b><small>Enough daily demand to make your spot worth it.</small></span><span class="pt-cl-v">[X] / day</span></li>
-        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Collection starts</b><small>Hit this volume and our pickups begin.</small></span><span class="pt-cl-v">[X] / day</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Samples a day</b><small>Enough daily demand to make your spot worth it.</small></span><span class="pt-cl-v">10 / day</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Collection starts</b><small>Hit this volume and our pickups begin.</small></span><span class="pt-cl-v">20 / day</span></li>
         <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Regular pickup</b><small>Samples stay fresh: we collect at least every other day.</small></span><span class="pt-cl-v">Every 2 days</span></li>
       </ul>
     </div>
@@ -7735,11 +7735,10 @@ markers: 25 core
           <span class="pt-tg-t">Give your customers something new.</span>
           <ul class="pt-fl"><li>Biolyz sampling on site</li><li>Customers more connected to your brand</li><li>Collection and lab by Biolyz</li></ul>
         </div>
-        <div class="pt-tg-r"><b>On site</b><span>A sampling spot at your location. We handle collection, lab and results.</span></div>
       </div>
       <div class="pt-tg-p" data-p="aff" role="tabpanel" hidden>
         <div class="pt-tg-l">
-          <span class="pt-tg-k">From [X] samples a month</span>
+          <span class="pt-tg-k">From 600 samples a month</span>
           <span class="pt-tg-n">Affiliated</span>
           <span class="pt-tg-t">Your members. Your share.</span>
           <ul class="pt-fl"><li>Everything in Base</li><li>Your team talks Biolyz</li><li>Every sign-up you bring in counts for your location</li></ul>
