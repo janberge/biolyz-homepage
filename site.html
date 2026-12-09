@@ -3087,6 +3087,9 @@ span.club{cursor:default}
   background:linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.35) 100%)}
 .at-hero .wrap{position:relative; z-index:1}
 #p-athletes .at-hero .eyebrow{color:rgba(255,255,255,.75)}
+.pt-hero .eyebrow{color:rgba(255,255,255,.75)}
+.pt-hero .at-hero-photo{object-position:50% 40%; filter:grayscale(1)}
+@media (max-width:899px){ .pt-hero .at-hero-photo{object-position:52% 50%} }
 @media (max-width:899px){ #p-athletes .sol-map, .at-hero .at-trio{display:none}
   .at-hero{padding-bottom:var(--sp-3xl)}
   .at-hero::after{background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,.6) 100%)}
@@ -7632,13 +7635,16 @@ markers: 25 core
      ====================================================================== -->
 <div class="page" id="p-partners" data-title="Biolyz Partner Solution" data-desc="Become a Biolyz sampling spot: gyms, pharmacies and practices offer one-minute saliva tests on site. Two partnership models, including a 5% revenue share." hidden>
 
-<header class="pagehead">
-  <div class="wrap inner">
-    <span class="eyebrow">Partner Solution</span>
-    <h1 class="h1">Your location. Our lab. Their results.</h1>
-    <div class="btn-row"><a class="btn" href="/contact" data-link>Become a partner &#8599;&#xFE0E;</a></div>
+<section class="at-hero pt-hero">
+  <img class="at-hero-photo" src="__IMG_pthero__" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Partner Solution</span>
+      <h1>Your location. Our lab. Their results.</h1>
+      <div class="btn-row"><a class="btn" href="/contact" data-link>Become a partner &#8599;&#xFE0E;</a></div>
+    </div>
   </div>
-</header>
+</section>
 
 <section class="sec at-what pt-what" aria-label="What Biolyz does for partners">
   <div class="wrap">
@@ -7685,9 +7691,9 @@ markers: 25 core
       </div>
       <ul class="pt-cl">
         <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Steady footfall</b><small>A regular flow of customers through your location.</small></span><span class="pt-cl-v">Steady</span></li>
-        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Samples a day</b><small>Around this many, so a sampling spot pays off.</small></span><span class="pt-cl-v">[X] / day</span></li>
-        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Collection starts</b><small>We start collecting once this daily volume is reached.</small></span><span class="pt-cl-v">[X] / day</span></li>
-        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Regular pickup</b><small>At least every 2 days. More often is better.</small></span><span class="pt-cl-v">Every 2 days</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Samples a day</b><small>Enough daily demand to make your spot worth it.</small></span><span class="pt-cl-v">[X] / day</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Collection starts</b><small>Hit this volume and our pickups begin.</small></span><span class="pt-cl-v">[X] / day</span></li>
+        <li><span class="pt-cl-ck" aria-hidden="true">&#10003;</span><span class="pt-cl-t"><b>Regular pickup</b><small>Samples stay fresh: we collect at least every other day.</small></span><span class="pt-cl-v">Every 2 days</span></li>
       </ul>
     </div>
   </div>
@@ -7697,7 +7703,7 @@ markers: 25 core
   <div class="wrap">
     <div class="hd">
       <span class="eyebrow">Two models</span>
-      <h2 class="h2">Start as a partner, grow into more.</h2>
+      <h2 class="h2">Start simple. Go further.</h2>
     </div>
     <div class="feat-cols pt-feat2">
       <div class="feat">
@@ -7707,8 +7713,8 @@ markers: 25 core
       </div>
       <div class="feat">
         <span class="v">Affiliated</span>
-        <span class="t">Share the revenue. Earned, not booked.</span>
-        <ul class="pt-fl"><li>From [X] samples a month</li><li>You actively sell Biolyz</li><li>Every customer who signs up through you is linked to your location</li><li>5% of the revenue from those customers</li></ul>
+        <span class="t">Your members. Your share.</span>
+        <ul class="pt-fl"><li>From [X] samples a month</li><li>Your team talks Biolyz</li><li>Every sign-up you bring in counts for your location</li><li>You earn 5% of what they spend on Biolyz</li></ul>
       </div>
     </div>
     <div class="btn-row pt-cta"><a class="btn" href="/contact" data-link data-pt-cta>Become a partner &#8599;&#xFE0E;</a></div>
