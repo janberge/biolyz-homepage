@@ -2725,6 +2725,20 @@ span.club{cursor:default}
 .zp-scale{display:grid; grid-template-columns:repeat(7,1fr); gap:.15rem; margin-top:.2rem}
 .zp-scale i{font-style:normal; text-align:center; border:1px solid #e2e4ea; border-radius:.25rem; padding:.12rem 0; font-size:.5rem; background:#fff}
 .zp-scale i.on{background:var(--c-blue); color:#fff; border-color:var(--c-blue)}
+/* tappable wellness check-in in the sampling phone */
+.zp-wb .zp-scale button{font:inherit; font-size:.5rem; text-align:center; border:1px solid #e2e4ea; border-radius:.25rem; padding:.12rem 0; background:#fff; color:var(--c-off-black); cursor:pointer; transition:background .15s, color .15s, border-color .15s, transform .12s}
+.zp-wb .zp-scale button:hover{border-color:var(--c-blue)}
+.zp-wb .zp-scale button:active{transform:scale(.88)}
+.zp-wb .zp-scale button[aria-pressed="true"]{background:var(--c-blue); color:#fff; border-color:var(--c-blue); animation:wbPop .3s cubic-bezier(.3,1.7,.4,1)}
+@keyframes wbPop{from{transform:scale(.7)}}
+.zp-wb-ok{display:flex; gap:.45rem; align-items:flex-start; font-size:.6rem; animation:wbPop .35s cubic-bezier(.3,1.5,.4,1)}
+.zp-wb-ok[hidden]{display:none}
+.zp-wb-ok > b{flex:none; display:grid; place-items:center; width:1.1rem; height:1.1rem; border-radius:50%; background:#12b76a; color:#fff; font-size:.6rem}
+.zp-wb-ok small{color:var(--text-2); font-size:.52rem}
+button.zp-btn{width:100%; border:0; font:inherit; font-size:.62rem; cursor:pointer; transition:background .2s, transform .12s}
+button.zp-btn:active{transform:scale(.97)}
+button.zp-btn--off{cursor:default}
+#at-sample button.zp-btn{color:#fff} #at-sample button.zp-btn--ghost{color:var(--c-off-black)}
 .zp-chart{display:block; width:100%; height:auto}
 .zp-cam{flex:1; border-radius:.8rem; background:var(--c-dark-blue); display:grid; place-items:center; position:relative}
 .zp-cam .tube{width:62%; padding:.6rem; background:#fff; border-radius:.4rem; text-align:center; color:var(--c-off-black)}
@@ -7371,21 +7385,24 @@ markers: 25 core
       <p class="lead">Swab for a minute, scan the tube, done. Meanwhile, the app checks in on how you feel.</p>
     </div>
     <div class="at-shots">
-      <figure class="at-shot-ph"><div class="at-shot-phbox"><div class="iph" role="img" aria-label="App: one-minute timer with a wellness check-in"><div class="iph-s">
+      <figure class="at-shot-ph"><div class="at-shot-phbox"><div class="iph" aria-label="App: one-minute timer with a wellness check-in"><div class="iph-s">
             <div class="iph-sb"><span>09:41</span><i>&#9679;&#9679;&#9679;</i></div>
             <div class="zp">
               <div class="zp-c zp-ok"><span class="zp-ring" data-at-timer>0:60</span><span>Keep the cotton in your mouth</span></div>
               <div class="zp-t">How are you today?</div>
-              <div class="zp-c">
-                <div>Soreness</div><div class="zp-scale"><i>1</i><i>2</i><i>3</i><i class="on">4</i><i>5</i><i>6</i><i>7</i></div>
-                <div style="margin-top:.4rem">Fatigue</div><div class="zp-scale"><i>1</i><i>2</i><i class="on">3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
-                <div style="margin-top:.4rem">Stress</div><div class="zp-scale"><i>1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div>
-                <div style="margin-top:.4rem">Sleep quality</div><div class="zp-scale"><i>1</i><i>2</i><i>3</i><i>4</i><i class="on">5</i><i>6</i><i>7</i></div>
+              <div class="zp-c zp-wb" data-at-wb>
+                <div class="zp-wb-q">
+                <div>Soreness</div><div class="zp-scale" role="group" aria-label="Soreness, 1 to 7"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button></div>
+                <div style="margin-top:.4rem">Fatigue</div><div class="zp-scale" role="group" aria-label="Fatigue, 1 to 7"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button></div>
+                <div style="margin-top:.4rem">Stress</div><div class="zp-scale" role="group" aria-label="Stress, 1 to 7"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button></div>
+                <div style="margin-top:.4rem">Sleep quality</div><div class="zp-scale" role="group" aria-label="Sleep quality, 1 to 7"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button></div>
+                </div>
+                <div class="zp-wb-ok" hidden><b>&#10003;</b><span>Check-in saved.<br><small>It goes into your results with this sample.</small></span></div>
               </div>
               <img class="zp-snap" src="__IMG_athswab__" alt="An athlete taking a Biolyz saliva swab in the gym" style="object-position:50% 28%">
               <span class="zp-sp"></span>
-              <span class="zp-btn zp-btn--off">Send</span>
-              <span class="zp-btn zp-btn--ghost">Skip</span>
+              <button type="button" class="zp-btn zp-btn--off" data-wb-send disabled>Send</button>
+              <button type="button" class="zp-btn zp-btn--ghost" data-wb-skip>Skip</button>
             </div>
           </div></div></div><figcaption><span>01</span><b>60s saliva sample</b>One minute at a sampling spot near you: swab, scan, and a quick check-in on how you feel.</figcaption></figure>
       <figure class="at-shot-ph"><div class="at-shot-phbox"><div class="iph" role="img" aria-label="App: scan the sample tube"><div class="iph-s">
@@ -11080,6 +11097,33 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
       left = left <= 0 ? 60 : left - 1;
       ring.textContent = '0:' + (left < 10 ? '0' : '') + left;
     }, 1000);
+
+    /* Wellness check-in in the sampling phone: tap a value per row; Send unlocks
+       once all four are rated, Skip (or Edit after sending) starts over. */
+    var wb = q('[data-at-wb]');
+    if (wb) {
+      var wbSend = q('[data-wb-send]'), wbSkip = q('[data-wb-skip]'), wbQ = wb.querySelector('.zp-wb-q'), wbOk = wb.querySelector('.zp-wb-ok');
+      var wbReady = function () {
+        var all = [].every.call(wb.querySelectorAll('.zp-scale'), function (r) { return r.querySelector('[aria-pressed="true"]'); });
+        wbSend.disabled = !all; wbSend.classList.toggle('zp-btn--off', !all);
+      };
+      var wbReset = function () {
+        [].forEach.call(wb.querySelectorAll('.zp-scale button'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+        wbQ.hidden = false; wbOk.hidden = true; wbSend.textContent = 'Send'; wbSkip.textContent = 'Skip'; wbReady();
+      };
+      wb.addEventListener('click', function (e) {
+        var b = e.target.closest('.zp-scale button');
+        if (!b) return;
+        [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+        wbReady();
+      });
+      wbSend.addEventListener('click', function () {
+        if (wbSend.disabled) return;
+        wbQ.hidden = true; wbOk.hidden = false;
+        wbSend.disabled = true; wbSend.classList.add('zp-btn--off'); wbSend.textContent = 'Sent'; wbSkip.textContent = 'Edit';
+      });
+      wbSkip.addEventListener('click', wbReset);
+    }
 
     /* Checkout. Payment runs on Stripe: put a Stripe Payment Link per plan and
        term in STRIPE (e.g. 's6': 'https://buy.stripe.com/...'). Until then the
