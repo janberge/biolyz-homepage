@@ -2852,6 +2852,10 @@ span.club{cursor:default}
 .at-plan .bm{display:flex; align-items:baseline; gap:.45rem; margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--c-grey-200)}
 .at-plan .bm b{font-weight:400; font-size:1.9rem; letter-spacing:-.04em; line-height:1; color:var(--c-blue)}
 .at-plan .bm span{font-size:var(--t-small); color:var(--text-2)}
+.at-sel{display:flex; align-items:center; gap:.45rem; margin:0 0 .6rem; font-size:var(--t-tiny,.75rem); color:var(--text-2)}
+.at-sel[hidden]{display:none}
+.at-sel i{width:.45rem; height:.45rem; border-radius:50%; background:#12b76a; box-shadow:0 0 0 0 rgba(18,183,106,.5); animation:selPulse 2s infinite}
+@keyframes selPulse{70%{box-shadow:0 0 0 6px rgba(18,183,106,0)} 100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
 .at-bonus{display:grid; gap:.15rem; margin:-.2rem 0 .6rem; padding:.6rem .75rem; border-radius:12px; border:1.5px dashed rgba(0,19,233,.35); font-size:var(--t-tiny,.75rem); line-height:1.35; color:var(--text-2)}
 .at-bonus b{font-weight:500; font-size:var(--t-small); color:var(--c-blue)}
 .at-pro{display:flex; align-items:center; gap:.6rem; margin:-.2rem 0 1rem; padding:.6rem .7rem; border-radius:12px; background:#f4f5ff; font-size:var(--t-tiny,.75rem); line-height:1.35; color:var(--text-2)}
@@ -7472,7 +7476,7 @@ markers: 25 core
       <div class="at-zc at-pop2 at-dash"><span class="wsc-float-row"><span class="wsc-float-k">Cortisol &middot; last 2 weeks</span><em>ng/mL</em></span><svg class="cx" viewBox="0 0 320 150" role="img" aria-label="Cortisol over two weeks against the personal range; four readings above it"><rect x="30" y="98.0" width="282" height="30.0" fill="#0013e9" opacity=".07"/><line x1="30" x2="312" y1="128.0" y2="128.0" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="94.7" y2="94.7" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="61.3" y2="61.3" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="28.0" y2="28.0" stroke="#e6e6e6" stroke-width=".6"/><text x="25" y="131.0" font-size="8" fill="#8a8a8a" text-anchor="end">0</text><text x="25" y="81.0" font-size="8" fill="#8a8a8a" text-anchor="end">30</text><text x="25" y="31.0" font-size="8" fill="#8a8a8a" text-anchor="end">60</text><line x1="30" x2="312" y1="98.0" y2="98.0" stroke="#0013e9" stroke-width=".7" stroke-dasharray="3 3" opacity=".55"/><polyline points="30.0,114.7 90.0,41.3 112.2,16.3 156.6,39.7 181.0,125.5 245.4,118.0 267.6,123.0 312.0,13.0" fill="none" stroke="#181818" stroke-width="1.1" stroke-linejoin="round"/><circle cx="30.0" cy="114.7" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="90.0" cy="41.3" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="90.0" y="34.3" font-size="8.5" fill="#d92d20" text-anchor="middle">52</text><circle cx="112.2" cy="16.3" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="112.2" y="9.3" font-size="8.5" fill="#d92d20" text-anchor="middle">67</text><circle cx="156.6" cy="39.7" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="156.6" y="32.7" font-size="8.5" fill="#d92d20" text-anchor="middle">53</text><circle cx="181.0" cy="125.5" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="245.4" cy="118.0" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="267.6" cy="123.0" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="312.0" cy="13.0" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="312.0" y="6.0" font-size="8.5" fill="#d92d20" text-anchor="middle">69</text><text x="30" y="144" font-size="8" fill="#8a8a8a" text-anchor="start">25 Nov</text><text x="171" y="144" font-size="8" fill="#8a8a8a" text-anchor="middle">1 Dec</text><text x="312" y="144" font-size="8" fill="#8a8a8a" text-anchor="end">8 Dec</text></svg><span class="wsc-float-row"><span class="wsc-float-sub">14 days &middot; 8 samples &middot; personal range 0&ndash;18</span><span class="cx-out">4 outside</span></span></div>
       <div class="at-zc at-pop3"><span class="zp-k">Hormonal status</span><div class="at-zv"><span>Cortisol</span><b class="r">+21%</b></div><div class="at-zv"><span>Testosterone</span><b>&minus;8%</b></div><div class="at-zv"><span>T:C ratio</span><b class="r">&minus;26%</b></div></div>
       <div class="at-zc at-pop4"><span class="zp-k">Trigonelline</span><div class="at-big">1.6 <small>&micro;g/mL</small></div><span class="at-tag">In your range</span></div>
-      <div class="at-zc at-pop5"><span class="at-ins-k"><i aria-hidden="true">&#10022;</i>What this means</span><b class="at-ins-h">Your body seems to be in a catabolic state.</b><p class="at-ins-p">Cortisol sat above your range in 4 of 8 samples, your T:C ratio is down 26% and your sleep indicator dropped. Together, that points to breakdown outweighing recovery right now.</p><span class="at-tag">Suggested: ease the load for 2&ndash;3 days</span></div>
+      <div class="at-zc at-pop5"><span class="at-ins-k"><i aria-hidden="true">&#10022;</i>What this means</span><b class="at-ins-h">Your body is breaking down faster than it rebuilds.</b><p class="at-ins-p">Across your last 8 samples, cortisol ran high while your testosterone-to-cortisol ratio fell by 26%. That pattern usually signals a catabolic phase: right now, your training load is outpacing your recovery.</p><span class="at-tag">Suggested: ease the load for 2&ndash;3 days</span></div>
     </div>
     <div class="at-feats" data-at-ins>
       <div class="at-feat at-popin">
@@ -7611,9 +7615,9 @@ markers: 25 core
       </div>
     </div>
     <div class="at-recs">
+        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Hormonal status</span><b>Catabolic phase &middot; T:C ratio &minus;26%</b><span>We suggest swapping your next two high-intensity sessions for easy aerobic work and adding one extra rest day this week, so your body can shift from breaking down back to rebuilding. Your next sample shows whether the ratio recovers.</span></div>
         <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Inflammation</span><b>Kynurenine +27% &middot; Kyn/Trp +22%</b><span>We suggest reducing high-intensity load for the next 48 hours, so your immune system has ample time to recover before you load it again.</span></div>
         <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Metabolic stress</span><b>Hypoxanthine +24% above your range</b><span>Your energy turnover points to stress building up across sessions. We suggest keeping the next sessions aerobic and lower in volume until your next sample shows it settling.</span></div>
-        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Hydration</span><b>Protein concentration +19% above your range</b><span>You may be starting sessions under-hydrated. We suggest planning fluids and electrolytes into the two hours before training, and checking the trend at your next sample.</span></div>
     </div>
   </div>
 </section>
@@ -7638,6 +7642,7 @@ markers: 25 core
         <span class="sub">&euro;28 per sample &middot; valid for 3 months</span>
         <div class="bm"><b>250</b><span>biomarker readings in total</span></div>
         <ul><li>Test when it suits you</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <span class="at-sel" data-at-sel="pack" hidden></span>
         <button class="btn" type="button" data-at-plan="pack">Choose 10-pack</button>
       </div>
       <div class="at-plan">
@@ -7646,6 +7651,7 @@ markers: 25 core
         <span class="sub">&euro;25 per sample</span>
         <div class="bm"><b>100</b><span>biomarker readings a month</span></div>
         <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <span class="at-sel" data-at-sel="s" hidden></span>
         <button class="btn" type="button" data-at-plan="s">Choose S</button>
       </div>
       <div class="at-plan at-plan--pop">
@@ -7655,6 +7661,7 @@ markers: 25 core
         <span class="sub">&euro;22 per sample</span>
         <div class="bm"><b>200</b><span>biomarker readings a month</span></div>
         <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <span class="at-sel" data-at-sel="m" hidden></span>
         <button class="btn" type="button" data-at-plan="m">Choose M</button>
       </div>
       <div class="at-plan">
@@ -7665,6 +7672,7 @@ markers: 25 core
         <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
         <div class="at-bonus"><b>+4 samples free</b><span>After your third month, we add a one-off bonus of 4 samples. Automatically.</span></div>
         <div class="at-pro"><span class="at-pro-l"><span class="club" role="img" aria-label="Borussia Dortmund">__SVG_bvb__</span><span class="club" role="img" aria-label="Bayer 04 Leverkusen">__SVG_b04__</span></span><span>What the pros at BVB and Bayer 04 work with.</span></div>
+        <span class="at-sel" data-at-sel="l" hidden></span>
         <button class="btn" type="button" data-at-plan="l">Choose L</button>
       </div>
     </div>
@@ -11170,6 +11178,17 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
       }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !co.hidden) close(); });
+
+    /* "Chosen by N people in the last 48 hours" on the plan cards. Only real
+       numbers go here (e.g. from Stripe, refreshed by the backend); a plan with
+       no number shows nothing. Made-up counts would be misleading advertising. */
+    var CHOSEN = { pack: null, s: null, m: 28, l: null };   // Plan M: 28, confirmed by Nadine, 10 Dec 2026
+    [].forEach.call(page.querySelectorAll('[data-at-sel]'), function (el) {
+      var n = CHOSEN[el.dataset.atSel];
+      if (!n) return;
+      el.innerHTML = '<i aria-hidden="true"></i>Chosen by ' + n + ' people in the last 48 hours';
+      el.hidden = false;
+    });
 
     /* Store links: fill in once the app is live in the stores. */
     var STORE = { ios: '', android: '' };
