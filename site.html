@@ -2842,6 +2842,22 @@ span.club{cursor:default}
 .at-plan ul{list-style:none; padding:0; margin:.8rem 0 1rem; display:grid; gap:.35rem; font-size:var(--t-small)}
 .at-plan ul li::before{content:"\2713"; color:var(--c-blue); margin-right:.5rem}
 .at-plan .btn{margin-top:auto; width:100%}
+.at-paym{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-top:var(--sp-lg)}
+.at-paym-t{display:inline-flex; align-items:center; gap:.4rem; font-size:var(--t-small); color:var(--text-2)}
+.at-paym-t i{font-style:normal; font-size:.8rem}
+.at-paym ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem}
+.at-paym li{padding:.3rem .65rem; border:1px solid var(--c-grey-200); border-radius:8px; background:#fff; font-size:var(--t-tiny,.75rem); font-weight:500; color:var(--c-off-black)}
+.at-plan--pop{position:relative; border:1.5px solid var(--c-blue)}
+.at-pop-b{position:absolute; top:0; left:var(--sp-lg); transform:translateY(-50%); padding:.25rem .7rem; border-radius:999px; background:var(--c-blue); color:#fff; font-size:var(--t-tiny,.75rem); letter-spacing:.02em}
+.at-plan .bm{display:flex; align-items:baseline; gap:.45rem; margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--c-grey-200)}
+.at-plan .bm b{font-weight:400; font-size:1.9rem; letter-spacing:-.04em; line-height:1; color:var(--c-blue)}
+.at-plan .bm span{font-size:var(--t-small); color:var(--text-2)}
+.at-bonus{display:grid; gap:.15rem; margin:-.2rem 0 .6rem; padding:.6rem .75rem; border-radius:12px; border:1.5px dashed rgba(0,19,233,.35); font-size:var(--t-tiny,.75rem); line-height:1.35; color:var(--text-2)}
+.at-bonus b{font-weight:500; font-size:var(--t-small); color:var(--c-blue)}
+.at-pro{display:flex; align-items:center; gap:.6rem; margin:-.2rem 0 1rem; padding:.6rem .7rem; border-radius:12px; background:#f4f5ff; font-size:var(--t-tiny,.75rem); line-height:1.35; color:var(--text-2)}
+.at-pro-l{display:inline-flex; gap:.3rem; flex:none}
+.at-pro .club{display:inline-flex; width:24px; height:24px}
+.at-pro .club svg{width:100%; height:100%}
 .at-plan--alt{background:var(--c-blue); color:#fff; border-color:var(--c-blue)}
 .at-plan--alt .k, .at-plan--alt .sub, .at-plan--alt .pr small{color:var(--o-white-80)}
 .at-plan--alt ul li::before{color:#fff}
@@ -2850,18 +2866,54 @@ span.club{cursor:default}
 @media (min-width:1100px){ .at-plans{grid-template-columns:repeat(4,1fr)} }
 
 /* checkout: a bottom sheet on a phone, a dialog on a desktop */
-.at-co{position:fixed; inset:0; z-index:200; display:flex; align-items:flex-end; justify-content:center; background:rgba(3,7,18,.5)}
+.at-co{position:fixed; inset:0; z-index:200; display:flex; align-items:flex-end; justify-content:center; background:rgba(3,7,18,0); transition:background .3s ease, backdrop-filter .3s ease}
+.at-co.open{background:rgba(3,7,18,.5); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
 .at-co[hidden]{display:none}
 .at-co-box{width:100%; max-width:30rem; max-height:92vh; overflow:auto; background:#fff; border-radius:1.25rem 1.25rem 0 0; padding:1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom))}
 .at-co-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem}
 .at-co-top button{border:0; background:var(--c-grey-100); width:2rem; height:2rem; border-radius:50%; cursor:pointer; font-size:1rem}
 .at-co-dots{display:flex; gap:.3rem}
-.at-co-dots i{width:1.6rem; height:.25rem; border-radius:1rem; background:var(--c-grey-200)}
-.at-co-dots i.on{background:var(--c-blue)}
+.at-co-dots i{position:relative; overflow:hidden; width:1.6rem; height:.25rem; border-radius:1rem; background:var(--c-grey-200)}
+.at-co-dots i::after{content:""; position:absolute; inset:0; background:var(--c-blue); transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.3,.9,.3,1)}
+.at-co-dots i.on::after{transform:none}
 .at-co h3{font-size:1.35rem; letter-spacing:-.02em; margin-bottom:.9rem}
 .at-opt{display:flex; justify-content:space-between; align-items:center; gap:1rem; width:100%; text-align:left; font:inherit; font-size:var(--t-small);
   padding:.85rem 1rem; border-radius:var(--r-md); border:1.5px solid var(--c-grey-200); background:#fff; cursor:pointer; margin-bottom:.45rem}
 .at-opt.on{border-color:var(--c-blue); background:rgba(0,19,233,.04)}
+/* checkout micro interactions */
+.at-co-box{transform:translateY(100%); transition:transform .45s cubic-bezier(.2,1,.3,1)}
+.at-co.open .at-co-box{transform:none}
+.at-co-top button{transition:transform .25s ease, background .2s}
+.at-co-top button:hover{transform:rotate(90deg); background:var(--c-grey-200)}
+.at-co-pane > *{animation:coUp .4s cubic-bezier(.2,.9,.3,1) both}
+.at-co-pane > *:nth-child(2){animation-delay:.04s} .at-co-pane > *:nth-child(3){animation-delay:.08s} .at-co-pane > *:nth-child(4){animation-delay:.12s}
+.at-co-pane > *:nth-child(5){animation-delay:.16s} .at-co-pane > *:nth-child(n+6){animation-delay:.2s}
+.at-co-in-r{animation:coInR .35s cubic-bezier(.2,.9,.3,1)} .at-co-in-l{animation:coInL .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes coUp{from{opacity:0; transform:translateY(10px)}}
+@keyframes coInR{from{transform:translateX(28px)}} @keyframes coInL{from{transform:translateX(-28px)}}
+.at-opt{justify-content:flex-start; transition:border-color .2s, background .2s, transform .15s, box-shadow .2s}
+.at-opt:hover{box-shadow:0 4px 14px rgba(3,7,18,.06); transform:translateY(-1px)}
+.at-opt:active{transform:scale(.98)}
+.at-opt-x{flex:1; min-width:0}
+.at-opt-r{flex:none; position:relative; width:1.2rem; height:1.2rem; border-radius:50%; border:1.5px solid var(--c-grey-200); transition:border-color .2s, background .2s}
+.at-opt-r::after{content:"\2713"; position:absolute; inset:0; display:grid; place-items:center; font-size:.7rem; color:#fff; transform:scale(0); transition:transform .35s cubic-bezier(.3,1.8,.4,1)}
+.at-opt.on .at-opt-r{border-color:var(--c-blue); background:var(--c-blue)}
+.at-opt.on .at-opt-r::after{transform:scale(1)}
+.at-opt.on .tag{animation:tagPop .5s cubic-bezier(.3,1.6,.4,1)}
+@keyframes tagPop{0%{transform:scale(1)} 40%{transform:scale(1.15) rotate(-3deg)} 100%{transform:none}}
+.at-co .btn{transition:transform .15s, filter .2s} .at-co .btn:active{transform:scale(.97)}
+.at-co-pay.is-load{color:transparent; position:relative}
+.at-co-pay.is-load::after{content:""; position:absolute; left:50%; top:50%; width:1.1rem; height:1.1rem; margin:-.55rem 0 0 -.55rem; border-radius:50%; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; animation:coSpin .7s linear infinite}
+@keyframes coSpin{to{transform:rotate(360deg)}}
+.at-co-msg{animation:coUp .35s ease both}
+.at-co-sum .tot span:last-child{font-variant-numeric:tabular-nums}
+.at-plan .btn{transition:transform .15s} .at-plan .btn:active{transform:scale(.97)}
+.at-plan.pick{animation:planPick .45s ease}
+@keyframes planPick{0%{box-shadow:0 0 0 0 rgba(0,19,233,.35)} 100%{box-shadow:0 0 0 14px rgba(0,19,233,0)}}
+@media (prefers-reduced-motion:reduce){
+  .at-co, .at-co-box, .at-co-dots i::after, .at-opt, .at-opt-r::after{transition:none !important}
+  .at-co-pane, .at-co-pane > *, .at-opt.on .tag, .at-plan.pick, .at-co-msg{animation:none !important}
+}
 .at-opt b{font-weight:500; display:block}
 .at-opt small{color:var(--text-2)}
 .at-opt .tag{font-size:var(--t-tiny); padding:.2rem .5rem; border-radius:var(--r-round); background:var(--c-blue); color:#fff; white-space:nowrap}
@@ -2873,7 +2925,8 @@ span.club{cursor:default}
 .at-co-pay{display:flex; align-items:center; justify-content:center; gap:.5rem}
 .at-co-note{font-size:var(--t-tiny); color:var(--text-3); margin-top:.75rem; text-align:center}
 .at-co-msg{font-size:var(--t-small); color:var(--text-2); margin-top:.75rem; padding:.8rem 1rem; border-radius:var(--r-md); background:var(--c-grey-100)}
-@media (min-width:640px){ .at-co{align-items:center} .at-co-box{border-radius:1.25rem} }
+@media (min-width:640px){ .at-co{align-items:center} .at-co-box{border-radius:1.25rem; transform:translateY(20px) scale(.96); opacity:0; transition:transform .45s cubic-bezier(.2,1.2,.3,1), opacity .25s ease}
+  .at-co.open .at-co-box{transform:none; opacity:1} }
 
 
 #p-athletes .sol-map .hd{padding-inline:var(--gutter)}
@@ -3412,13 +3465,21 @@ button.pt-model.pt-model--alt{background:var(--c-blue); color:#fff; border-color
 .at-dash-ch{display:block; width:100%; height:auto}
 .at-dash-ch text{font-size:8.5px; fill:#8a8a8a; font-family:var(--sans)}
 .at-pops .at-pop2{margin-top:0 !important}
+/* insights: interpretation card under the numbers */
+.at-pop5{display:flex; flex-direction:column; gap:.5rem; border-left:3px solid var(--c-blue)}
+.at-ins-k{display:inline-flex; align-items:center; gap:.4rem; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--c-blue)}
+.at-ins-k i{font-style:normal}
+.at-ins-h{font-weight:400; font-size:1.2rem; letter-spacing:-.02em; line-height:1.25}
+.at-ins-p{margin:0; color:var(--text-2); font-size:var(--t-small); line-height:1.5}
+.at-pop5 .at-tag{align-self:flex-start}
+.at-popin.in .at-pop5{transition-delay:.6s}
 @media (max-width:899px){
-  .at-pops{grid-template-areas:"c c" "a b" "d d"}
-  .at-pop1{grid-area:a} .at-pop2{grid-area:c} .at-pop3{grid-area:b; margin-top:0 !important} .at-pop4{grid-area:d}
+  .at-pops{grid-template-areas:"c c" "a b" "d d" "e e"}
+  .at-pop1{grid-area:a} .at-pop2{grid-area:c} .at-pop3{grid-area:b; margin-top:0 !important} .at-pop4{grid-area:d} .at-pop5{grid-area:e}
 }
 @media (min-width:900px){
-  .at-pops{grid-template-columns:1fr 2.2fr 1fr !important; grid-template-areas:"a c d" "b c d"; max-width:none !important}
-  .at-pop1{grid-area:a} .at-pop2{grid-area:c} .at-pop3{grid-area:b} .at-pop4{grid-area:d; margin-top:0 !important; align-self:center}
+  .at-pops{grid-template-columns:1fr 2.2fr 1fr !important; grid-template-areas:"a c d" "b c d" "e e e"; max-width:none !important}
+  .at-pop1{grid-area:a} .at-pop2{grid-area:c} .at-pop3{grid-area:b} .at-pop4{grid-area:d; margin-top:0 !important; align-self:center} .at-pop5{grid-area:e}
 }
 /* Partner page: what we do, with the partner flow in the circle-and-line layout */
 .pt-what .pt-flow{list-style:none; padding:0; margin:var(--sp-lg) 0 0; display:grid; position:relative}
@@ -7411,6 +7472,7 @@ markers: 25 core
       <div class="at-zc at-pop2 at-dash"><span class="wsc-float-row"><span class="wsc-float-k">Cortisol &middot; last 2 weeks</span><em>ng/mL</em></span><svg class="cx" viewBox="0 0 320 150" role="img" aria-label="Cortisol over two weeks against the personal range; four readings above it"><rect x="30" y="98.0" width="282" height="30.0" fill="#0013e9" opacity=".07"/><line x1="30" x2="312" y1="128.0" y2="128.0" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="94.7" y2="94.7" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="61.3" y2="61.3" stroke="#e6e6e6" stroke-width=".6"/><line x1="30" x2="312" y1="28.0" y2="28.0" stroke="#e6e6e6" stroke-width=".6"/><text x="25" y="131.0" font-size="8" fill="#8a8a8a" text-anchor="end">0</text><text x="25" y="81.0" font-size="8" fill="#8a8a8a" text-anchor="end">30</text><text x="25" y="31.0" font-size="8" fill="#8a8a8a" text-anchor="end">60</text><line x1="30" x2="312" y1="98.0" y2="98.0" stroke="#0013e9" stroke-width=".7" stroke-dasharray="3 3" opacity=".55"/><polyline points="30.0,114.7 90.0,41.3 112.2,16.3 156.6,39.7 181.0,125.5 245.4,118.0 267.6,123.0 312.0,13.0" fill="none" stroke="#181818" stroke-width="1.1" stroke-linejoin="round"/><circle cx="30.0" cy="114.7" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="90.0" cy="41.3" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="90.0" y="34.3" font-size="8.5" fill="#d92d20" text-anchor="middle">52</text><circle cx="112.2" cy="16.3" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="112.2" y="9.3" font-size="8.5" fill="#d92d20" text-anchor="middle">67</text><circle cx="156.6" cy="39.7" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="156.6" y="32.7" font-size="8.5" fill="#d92d20" text-anchor="middle">53</text><circle cx="181.0" cy="125.5" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="245.4" cy="118.0" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="267.6" cy="123.0" r="2.2" fill="#181818" stroke="#fff" stroke-width="1"/><circle cx="312.0" cy="13.0" r="3.4" fill="#d92d20" stroke="#fff" stroke-width="1"/><text x="312.0" y="6.0" font-size="8.5" fill="#d92d20" text-anchor="middle">69</text><text x="30" y="144" font-size="8" fill="#8a8a8a" text-anchor="start">25 Nov</text><text x="171" y="144" font-size="8" fill="#8a8a8a" text-anchor="middle">1 Dec</text><text x="312" y="144" font-size="8" fill="#8a8a8a" text-anchor="end">8 Dec</text></svg><span class="wsc-float-row"><span class="wsc-float-sub">14 days &middot; 8 samples &middot; personal range 0&ndash;18</span><span class="cx-out">4 outside</span></span></div>
       <div class="at-zc at-pop3"><span class="zp-k">Hormonal status</span><div class="at-zv"><span>Cortisol</span><b class="r">+21%</b></div><div class="at-zv"><span>Testosterone</span><b>&minus;8%</b></div><div class="at-zv"><span>T:C ratio</span><b class="r">&minus;26%</b></div></div>
       <div class="at-zc at-pop4"><span class="zp-k">Trigonelline</span><div class="at-big">1.6 <small>&micro;g/mL</small></div><span class="at-tag">In your range</span></div>
+      <div class="at-zc at-pop5"><span class="at-ins-k"><i aria-hidden="true">&#10022;</i>What this means</span><b class="at-ins-h">Your body seems to be in a catabolic state.</b><p class="at-ins-p">Cortisol sat above your range in 4 of 8 samples, your T:C ratio is down 26% and your sleep indicator dropped. Together, that points to breakdown outweighing recovery right now.</p><span class="at-tag">Suggested: ease the load for 2&ndash;3 days</span></div>
     </div>
     <div class="at-feats" data-at-ins>
       <div class="at-feat at-popin">
@@ -7481,7 +7543,7 @@ markers: 25 core
           </div>
         </div></div>
           <div class="at-zc at-zc--tr"><span class="zp-k">Melatonin &middot; this morning</span><div class="at-big">&minus;24%</div><svg class="mk-chart" viewBox="0 0 200 70" aria-hidden="true"><rect x="4" y="22" width="192" height="26" fill="#f3f4f6"/><polyline points="8,36 34,32 60,38 86,34 112,36 138,31 164,35 190,62" fill="none" stroke="#181818" stroke-width="1.6"/><rect x="4.5" y="32.5" width="7" height="7" fill="#a0a0a0"/><rect x="30.5" y="28.5" width="7" height="7" fill="#a0a0a0"/><rect x="56.5" y="34.5" width="7" height="7" fill="#a0a0a0"/><rect x="82.5" y="30.5" width="7" height="7" fill="#a0a0a0"/><rect x="108.5" y="32.5" width="7" height="7" fill="#a0a0a0"/><rect x="134.5" y="27.5" width="7" height="7" fill="#a0a0a0"/><rect x="160.5" y="31.5" width="7" height="7" fill="#a0a0a0"/><rect x="186.5" y="58.5" width="7" height="7" fill="#d92d20"/></svg></div>
-          <div class="at-zc at-zc--bl at-zc--blue"><span class="zp-k">Recommendation</span><b>Keep screens off for the last hour before bed this week.</b></div>
+          <div class="at-zc at-zc--bl at-zc--blue"><span class="zp-k">Recommendation</span><b>Reduce high-intensity load for the next 48 hours.</b></div>
         </div>
         <div class="at-feat-t"><h3>Know what to change.</h3><p>When a marker leaves your range, the app explains what it means and what to do next, before it costs you a session.</p></div>
       </div>
@@ -7540,18 +7602,18 @@ markers: 25 core
                 <div class="zp-fig"><span><b>5 / 6</b></span></div>
                 <div class="zp-li"><span><i class="zp-dot r"></i>Sleep</span><b>Low</b></div>
               </div>
-              <div class="zp-rec"><span class="zp-k">Recommendation</span><div>Keep screens off for the last hour before bed this week. Test again on Friday.</div></div>
+              <div class="zp-rec"><span class="zp-k">Recommendation</span><div>We suggest reducing high-intensity load for the next 48 hours, so your immune system can recover.</div></div>
               <span class="zp-sp"></span>
             </div>
             <div class="zp-bar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
           </div></div>
-        <div class="at-card at-rec-zoom"><span class="zp-k">Recommendation &middot; Sleep</span><b>Keep screens off for the last hour before bed this week.</b><span>Melatonin is 24% below your own range. Test again on Friday to see if it recovers.</span></div>
+        <div class="at-card at-rec-zoom"><span class="zp-k">Recommendation &middot; Inflammation</span><b>Reduce high-intensity load for the next 48 hours.</b><span>Kynurenine is 27% above your own range. Give your immune system time to recover before you load it again.</span></div>
       </div>
     </div>
     <div class="at-recs">
-        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Sleep</span><b>Melatonin &minus;24% below your range</b><span>Keep screens off for the last hour before bed for 7 days. Test again on Friday.</span></div>
-        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Hormonal status</span><b>Cortisol +21% &middot; T:C ratio &minus;26%</b><span>Reduce high-intensity load for 24&ndash;48 hours and prioritise recovery and sleep.</span></div>
-        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Inflammation</span><b>Kynurenine +27% above your range</b><span>Plan an easier session and check the trend at your next sample.</span></div>
+        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Inflammation</span><b>Kynurenine +27% &middot; Kyn/Trp +22%</b><span>We suggest reducing high-intensity load for the next 48 hours, so your immune system has ample time to recover before you load it again.</span></div>
+        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Metabolic stress</span><b>Hypoxanthine +24% above your range</b><span>Your energy turnover points to stress building up across sessions. We suggest keeping the next sessions aerobic and lower in volume until your next sample shows it settling.</span></div>
+        <div class="at-rec"><span class="at-rec-k"><i class="zp-dot r"></i>Hydration</span><b>Protein concentration +19% above your range</b><span>You may be starting sessions under-hydrated. We suggest planning fluids and electrolytes into the two hours before training, and checking the trend at your next sample.</span></div>
     </div>
   </div>
 </section>
@@ -7574,6 +7636,7 @@ markers: 25 core
         <span class="k">10-pack</span><h3>10 samples</h3>
         <div class="pr">&euro;280<small>one-off</small></div>
         <span class="sub">&euro;28 per sample &middot; valid for 3 months</span>
+        <div class="bm"><b>250</b><span>biomarker readings in total</span></div>
         <ul><li>Test when it suits you</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
         <button class="btn" type="button" data-at-plan="pack">Choose 10-pack</button>
       </div>
@@ -7581,13 +7644,16 @@ markers: 25 core
         <span class="k">Plan S</span><h3>4 samples a month</h3>
         <div class="pr">&euro;100<small>a month</small></div>
         <span class="sub">&euro;25 per sample</span>
+        <div class="bm"><b>100</b><span>biomarker readings a month</span></div>
         <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
         <button class="btn" type="button" data-at-plan="s">Choose S</button>
       </div>
-      <div class="at-plan">
+      <div class="at-plan at-plan--pop">
+        <span class="at-pop-b">Most popular</span>
         <span class="k">Plan M</span><h3>8 samples a month</h3>
         <div class="pr">&euro;176<small>a month</small></div>
         <span class="sub">&euro;22 per sample</span>
+        <div class="bm"><b>200</b><span>biomarker readings a month</span></div>
         <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
         <button class="btn" type="button" data-at-plan="m">Choose M</button>
       </div>
@@ -7595,10 +7661,14 @@ markers: 25 core
         <span class="k">Plan L</span><h3>16 samples a month</h3>
         <div class="pr">&euro;288<small>a month</small></div>
         <span class="sub">&euro;18 per sample</span>
+        <div class="bm"><b>400</b><span>biomarker readings a month</span></div>
         <ul><li>Your personal baseline</li><li>All six indicators</li><li>Results in 72 hours</li></ul>
+        <div class="at-bonus"><b>+4 samples free</b><span>After your third month, we add a one-off bonus of 4 samples. Automatically.</span></div>
+        <div class="at-pro"><span class="at-pro-l"><span class="club" role="img" aria-label="Borussia Dortmund">__SVG_bvb__</span><span class="club" role="img" aria-label="Bayer 04 Leverkusen">__SVG_b04__</span></span><span>What the pros at BVB and Bayer 04 work with.</span></div>
         <button class="btn" type="button" data-at-plan="l">Choose L</button>
       </div>
     </div>
+    <div class="at-paym"><span class="at-paym-t"><i aria-hidden="true">&#128274;&#xFE0E;</i>Pay securely with</span><ul aria-label="Payment methods"><li>PayPal</li><li>Apple&nbsp;Pay</li><li>Google&nbsp;Pay</li><li>Visa</li><li>Mastercard</li><li>Amex</li></ul></div>
     <p class="at-fine">Prices for the Core package. Pay in the app or here on the website.</p>
   </div>
 </section>
@@ -7626,7 +7696,7 @@ markers: 25 core
                 <div class="zp-fig"><span><b>5 / 6</b></span></div>
                 <div class="zp-li"><span><i class="zp-dot r"></i>Sleep</span><b>Low</b></div>
               </div>
-              <div class="zp-rec"><span class="zp-k">Recommendation</span><div>Keep screens off for the last hour before bed this week. Test again on Friday.</div></div>
+              <div class="zp-rec"><span class="zp-k">Recommendation</span><div>We suggest reducing high-intensity load for the next 48 hours, so your immune system can recover.</div></div>
               <span class="zp-sp"></span>
             </div>
             <div class="zp-bar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -11016,10 +11086,11 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
     var co = q('[data-at-co]'), body = q('[data-at-co-body]'), st = {};
     function dots(n) { [].forEach.call(q('[data-at-co-dots]').children, function (d, i) { d.classList.toggle('on', i <= n); }); }
     function opt(k, on, b, s, tag) {
-      return '<button type="button" class="at-opt' + (on ? ' on' : '') + '" data-v="' + k + '"><span><b>' + b + '</b><small>' + s + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</button>';
+      return '<button type="button" class="at-opt' + (on ? ' on' : '') + '" data-v="' + k + '" aria-pressed="' + !!on + '"><span class="at-opt-r" aria-hidden="true"></span><span class="at-opt-x"><b>' + b + '</b><small>' + s + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</button>';
     }
     function sub(p) { return p.wk ? p.wk + ' samples a month &middot; ' + eur(p.per) + ' per sample' : p.txt + ' &middot; ' + eur(p.per) + ' per sample'; }
     function step(n) {
+      var dir = st.n == null ? '' : n > st.n ? 'r' : n < st.n ? 'l' : '';
       st.n = n; dots(n);
       var p = PLAN[st.plan], h = '';
       if (n === 0) {
@@ -11035,21 +11106,44 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
           '<div><span>Plan</span><span>' + p.name + '</span></div>' +
           '<div><span>Samples</span><span>' + (p.wk ? p.wk + ' a month' : '10, valid 3 months') + '</span></div>' +
           '<div><span>Price per sample</span><span>' + eur(p.per) + '</span></div>' +
+          (st.plan === 'l' ? '<div><span>Bonus</span><span>+4 free samples once, after month 3</span></div>' : '') +
           (p.wk ? '<div><span>Term</span><span>' + (st.term === '6' ? '6 months + 1 month free' : 'Monthly') + '</span></div>' : '') +
-          '<div class="tot"><span>' + (p.wk ? 'Per month' : 'Total') + '</span><span>' + eur(p.wk ? p.per * p.wk : 280) + '</span></div></div>' +
+          '<div class="tot"><span>' + (p.wk ? 'Per month' : 'Total') + '</span><span>&euro;<span data-count="' + (p.wk ? p.per * p.wk : 280) + '">0</span></span></div></div>' +
           '<button class="btn at-co-pay" type="button" data-pay style="width:100%">Pay securely with Stripe</button>' +
           '<div class="at-co-nav"><button class="btn btn--ghost" type="button" data-back>Back</button></div>' +
           '<p class="at-co-note">You enter your details and card on Stripe&rsquo;s secure page.</p><div data-pay-msg></div>';
       }
-      body.innerHTML = h;
+      body.innerHTML = '<div class="at-co-pane' + (dir ? ' at-co-in-' + dir : '') + '">' + h + '</div>';
+      /* the total counts up from zero on the summary */
+      var c = body.querySelector('[data-count]');
+      if (c) {
+        var to = +c.dataset.count, t0 = performance.now();
+        (function tick(t) {
+          var k = Math.min(1, (t - t0) / 700); k = 1 - Math.pow(1 - k, 3);
+          c.textContent = Math.round(to * k);
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      }
     }
+    var shut;
     function open(plan) {
-      st = { plan: plan, term: '6', city: null };
-      co.hidden = false; document.body.style.overflow = 'hidden'; step(0);
+      clearTimeout(shut);
+      st = { plan: plan, term: '6', city: null, n: null };
+      step(0);
+      co.hidden = false; document.body.style.overflow = 'hidden';
+      void co.offsetWidth; co.classList.add('open');
     }
-    function close() { co.hidden = true; document.body.style.overflow = ''; }
+    function close() {
+      co.classList.remove('open'); document.body.style.overflow = '';
+      shut = setTimeout(function () { co.hidden = true; }, 320);
+    }
+    function buzz() { if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
     [].forEach.call(page.querySelectorAll('[data-at-plan]'), function (b) {
-      b.addEventListener('click', function () { open(b.dataset.atPlan); });
+      b.addEventListener('click', function () {
+        var card = b.closest('.at-plan');
+        card.classList.remove('pick'); void card.offsetWidth; card.classList.add('pick');
+        buzz(); setTimeout(function () { open(b.dataset.atPlan); }, 140);
+      });
     });
     q('[data-at-co-x]').addEventListener('click', close);
     co.addEventListener('click', function (e) {
@@ -11058,14 +11152,21 @@ input[type="search"]{border-radius:var(--r-round); padding-inline:1.25rem}
       if (o) {
         var v = o.dataset.v;
         if (st.n === 0) st.plan = v; else st.term = v;
-        step(st.n); return;
+        /* select in place, so the step does not re-animate */
+        [].forEach.call(o.parentNode.querySelectorAll('.at-opt'), function (x) { x.classList.toggle('on', x === o); x.setAttribute('aria-pressed', x === o); });
+        buzz(); return;
       }
       if (e.target.closest('[data-next]')) step(st.n === 0 && !PLAN[st.plan].wk ? 2 : st.n + 1);
       else if (e.target.closest('[data-back]')) step(st.n === 2 && !PLAN[st.plan].wk ? 0 : st.n - 1);
       else if (e.target.closest('[data-pay]')) {
         var key = st.plan + (PLAN[st.plan].wk ? st.term : ''), link = STRIPE[key];
-        if (link) { location.href = link; return; }
-        q('[data-pay-msg]').innerHTML = '<p class="at-co-msg">Online payment opens soon. Until then you can book in the app.</p>';
+        var pb = e.target.closest('[data-pay]');
+        pb.classList.add('is-load'); pb.disabled = true;
+        if (link) { setTimeout(function () { location.href = link; }, 350); return; }
+        setTimeout(function () {
+          pb.classList.remove('is-load'); pb.disabled = false;
+          q('[data-pay-msg]').innerHTML = '<p class="at-co-msg">Online payment opens soon. Until then you can book in the app.</p>';
+        }, 900);
       }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !co.hidden) close(); });
