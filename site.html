@@ -3533,6 +3533,19 @@ button.pt-model.pt-model--alt{background:var(--c-blue); color:#fff; border-color
 .pt-fl{list-style:none; padding:0; margin:.3rem 0 0; display:grid; gap:.45rem; color:var(--text-2)}
 .pt-fl li{display:grid; grid-template-columns:1rem 1fr; gap:.5rem}
 .pt-fl li::before{content:"\2022"; color:var(--c-blue)}
+/* partner: questions Biolyz answers */
+.pt-q{list-style:none; margin:var(--sp-lg) 0 0; padding:0; display:grid; gap:var(--sp-sm); grid-template-columns:1fr}
+.pt-q li{display:flex; flex-direction:column; gap:.6rem; padding:var(--sp-lg); border-radius:16px; border:1px solid var(--c-grey-200); background:#fff; transition:transform .2s, box-shadow .2s}
+.pt-q li:hover{transform:translateY(-3px); box-shadow:0 10px 28px rgba(3,7,18,.07)}
+.pt-q-k{font-size:var(--t-tiny,.75rem); letter-spacing:.08em; text-transform:uppercase; color:var(--c-blue)}
+.pt-q b{font-weight:400; font-size:1.3rem; letter-spacing:-.02em; line-height:1.25}
+@media (min-width:640px){ .pt-q{grid-template-columns:1fr 1fr} }
+@media (min-width:900px){ .pt-q{grid-template-columns:repeat(3,1fr)} }
+/* partner: link to the athlete plans */
+.pt-price{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-md); margin-top:var(--sp-md); padding:var(--sp-md) var(--sp-lg); border-radius:16px; background:#f4f5f7}
+.pt-price > div{display:flex; flex-direction:column; gap:.2rem}
+.pt-price b{font-weight:500}
+.pt-price span{font-size:var(--t-small); color:var(--text-2)}
 /* partner models: one card, Base | Affiliated switch */
 .pt-tg{margin-top:var(--sp-xl)}
 .pt-tg-sw{display:inline-flex; padding:4px; border-radius:999px; background:#f1f1f2; gap:2px}
@@ -7773,6 +7786,24 @@ markers: 25 core
   </div>
 </section>
 
+<section class="sec sec--tight" id="pt-questions">
+  <div class="wrap">
+    <div class="hd">
+      <span class="eyebrow">New to Biolyz?</span>
+      <h2 class="h2">The questions your members ask themselves.</h2>
+      <p class="lead">Biolyz answers all six from one saliva swab. That is the add-on you bring to your location.</p>
+    </div>
+    <ul class="pt-q">
+      <li><span class="pt-q-k">Inflammation</span><b>Is my body still fighting last week&rsquo;s load?</b></li>
+      <li><span class="pt-q-k">Metabolic stress</span><b>Is my training load piling up?</b></li>
+      <li><span class="pt-q-k">Hormonal status</span><b>Am I building up or breaking down?</b></li>
+      <li><span class="pt-q-k">Psychological stress</span><b>Is stress getting in the way of my progress?</b></li>
+      <li><span class="pt-q-k">Sleep</span><b>Is my sleep good enough to recover?</b></li>
+      <li><span class="pt-q-k">Hydration</span><b>Am I drinking enough for how I train?</b></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec sec--tight" id="pt-why">
   <div class="wrap">
     <div class="hd">
@@ -7840,6 +7871,10 @@ markers: 25 core
         </div>
         <div class="pt-tg-r"><b>5%</b><span>of what your customers spend on Biolyz</span></div>
       </div>
+    </div>
+    <div class="pt-price">
+      <div><b>What your members pay</b><span>Four plans for individual athletes, from &euro;18 per sample.</span></div>
+      <a class="btn btn--ghost" href="/athletes" data-link data-anchor="at-pricing">See athlete plans &#8594;</a>
     </div>
     <div class="btn-row pt-cta"><a class="btn" href="/contact" data-link data-pt-cta>Become a partner &#8599;&#xFE0E;</a></div>
   </div>
